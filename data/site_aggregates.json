@@ -1,9 +1,9 @@
 {
- "as_of": "2026-11-20",
- "towns_covered": 17,
- "homes_scored": 42417,
- "reachable_homes": 31442,
- "strong_matches": 1607,
+ "as_of": "2026-12-01",
+ "towns_covered": 23,
+ "homes_scored": 66340,
+ "reachable_homes": 51237,
+ "strong_matches": 2436,
  "strong_cutoff": 0.9,
  "bands": [
   "< 0.40",
@@ -15,6 +15,72 @@
   "0.90+ (owner can't be mailed)"
  ],
  "towns": [
+  {
+   "town": "Norwich",
+   "status": "open",
+   "homes_scored": 8538,
+   "reachable_homes": 6501,
+   "bands": [
+    413,
+    1966,
+    3218,
+    1614,
+    871,
+    308,
+    148
+   ],
+   "strong_matches": 308,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 0
+   }
+  },
+  {
+   "town": "Stafford",
+   "status": "open",
+   "homes_scored": 3737,
+   "reachable_homes": 3166,
+   "bands": [
+    387,
+    988,
+    1358,
+    535,
+    226,
+    188,
+    55
+   ],
+   "strong_matches": 188,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 70
+   }
+  },
+  {
+   "town": "Coventry",
+   "status": "open",
+   "homes_scored": 4416,
+   "reachable_homes": 3810,
+   "bands": [
+    546,
+    1006,
+    1707,
+    680,
+    227,
+    181,
+    69
+   ],
+   "strong_matches": 181,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 81
+   }
+  },
   {
    "town": "Mansfield",
    "status": "open",
@@ -194,13 +260,13 @@
   {
    "town": "Brooklyn",
    "status": "open",
-   "homes_scored": 2413,
-   "reachable_homes": 2011,
+   "homes_scored": 2411,
+   "reachable_homes": 2010,
    "bands": [
     362,
     638,
-    774,
-    394,
+    773,
+    393,
     116,
     91,
     38
@@ -211,6 +277,28 @@
     "wall": 99,
     "roof": 99,
     "permits": 5
+   }
+  },
+  {
+   "town": "Tolland",
+   "status": "open",
+   "homes_scored": 4923,
+   "reachable_homes": 4500,
+   "bands": [
+    767,
+    1369,
+    1585,
+    956,
+    136,
+    82,
+    28
+   ],
+   "strong_matches": 82,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 89
    }
   },
   {
@@ -302,6 +390,28 @@
    }
   },
   {
+   "town": "Lisbon",
+   "status": "open",
+   "homes_scored": 1440,
+   "reachable_homes": 1280,
+   "bands": [
+    177,
+    465,
+    475,
+    214,
+    56,
+    46,
+    7
+   ],
+   "strong_matches": 46,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 0
+   }
+  },
+  {
    "town": "Eastford",
    "status": "open",
    "homes_scored": 663,
@@ -352,8 +462,8 @@
    "reachable_homes": 746,
    "bands": [
     128,
-    257,
-    389,
+    256,
+    390,
     125,
     51,
     29,
@@ -388,143 +498,165 @@
     "roof": 100,
     "permits": 0
    }
+  },
+  {
+   "town": "Sprague",
+   "status": "open",
+   "homes_scored": 871,
+   "reachable_homes": 539,
+   "bands": [
+    82,
+    191,
+    369,
+    111,
+    62,
+    24,
+    32
+   ],
+   "strong_matches": 24,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 0
+   }
   }
  ],
  "histogram": {
   "bin_width": 0.05,
   "counts": [
    0,
-   138,
-   296,
-   661,
-   1000,
-   939,
-   1055,
-   1303,
-   1991,
-   3766,
-   5250,
-   6043,
-   4661,
-   3481,
-   2274,
-   2255,
-   2417,
-   2396,
-   1477,
-   1014
+   209,
+   458,
+   948,
+   1368,
+   1258,
+   1507,
+   2016,
+   3098,
+   5614,
+   8279,
+   9981,
+   7744,
+   5172,
+   3310,
+   3652,
+   4093,
+   3974,
+   2288,
+   1371
   ],
   "strong_cutoff": 0.9
  },
  "decades": [
   {
    "label": "before 1800",
-   "homes": 896,
-   "median_score": 0.93
+   "homes": 1242,
+   "median_score": 0.92
   },
   {
    "label": "1800s",
-   "homes": 341,
+   "homes": 441,
    "median_score": 0.89
   },
   {
    "label": "1810s",
-   "homes": 99,
+   "homes": 139,
    "median_score": 0.88
   },
   {
    "label": "1820s",
-   "homes": 188,
-   "median_score": 0.9
+   "homes": 239,
+   "median_score": 0.89
   },
   {
    "label": "1830s",
-   "homes": 176,
-   "median_score": 0.89
+   "homes": 232,
+   "median_score": 0.88
   },
   {
    "label": "1840s",
-   "homes": 169,
-   "median_score": 0.89
-  },
-  {
-   "label": "1850s",
-   "homes": 360,
+   "homes": 280,
    "median_score": 0.87
   },
   {
+   "label": "1850s",
+   "homes": 786,
+   "median_score": 0.85
+  },
+  {
    "label": "1860s",
-   "homes": 350,
-   "median_score": 0.75
+   "homes": 629,
+   "median_score": 0.73
   },
   {
    "label": "1870s",
-   "homes": 570,
-   "median_score": 0.83
-  },
-  {
-   "label": "1880s",
-   "homes": 498,
-   "median_score": 0.74
-  },
-  {
-   "label": "1890s",
-   "homes": 600,
+   "homes": 1117,
    "median_score": 0.77
   },
   {
-   "label": "1900s",
-   "homes": 289,
+   "label": "1880s",
+   "homes": 1075,
+   "median_score": 0.7
+  },
+  {
+   "label": "1890s",
+   "homes": 1257,
    "median_score": 0.72
   },
   {
+   "label": "1900s",
+   "homes": 461,
+   "median_score": 0.7
+  },
+  {
    "label": "1910s",
-   "homes": 903,
-   "median_score": 0.71
-  },
-  {
-   "label": "1920s",
-   "homes": 1220,
-   "median_score": 0.71
-  },
-  {
-   "label": "1930s",
-   "homes": 1347,
+   "homes": 1446,
    "median_score": 0.69
   },
   {
+   "label": "1920s",
+   "homes": 2343,
+   "median_score": 0.69
+  },
+  {
+   "label": "1930s",
+   "homes": 2255,
+   "median_score": 0.68
+  },
+  {
    "label": "1940s",
-   "homes": 1809,
-   "median_score": 0.67
+   "homes": 3268,
+   "median_score": 0.66
   },
   {
    "label": "1950s",
-   "homes": 4276,
-   "median_score": 0.63
+   "homes": 7404,
+   "median_score": 0.62
   },
   {
    "label": "1960s",
-   "homes": 5287,
-   "median_score": 0.63
+   "homes": 8613,
+   "median_score": 0.62
   },
   {
    "label": "1970s",
-   "homes": 5993,
+   "homes": 8467,
    "median_score": 0.57
   },
   {
    "label": "1980s",
-   "homes": 7692,
-   "median_score": 0.57
+   "homes": 10635,
+   "median_score": 0.58
   },
   {
    "label": "1990s",
-   "homes": 4842,
+   "homes": 7759,
    "median_score": 0.46
   },
   {
    "label": "2000s",
-   "homes": 4494,
+   "homes": 6205,
    "median_score": 0.26
   }
  ]
