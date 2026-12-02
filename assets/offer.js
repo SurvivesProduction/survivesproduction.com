@@ -222,11 +222,19 @@
     if (building) note += " " + building + " more are marked Building: coming, not for sale yet.";
     $("#terr-note").textContent = note;
     var counts = open.map(function (t) { return t.towns.length; });
-    // Limits: towns not yet scraped use state parcel data
-    var unscraped = [];
-    d.territories.filter(sellable).forEach(function (t) { t.towns.forEach(function (n) { if (!d.towns[n].scraped) unscraped.push(n); }); });
+    // Limits: every town in the aggregates is scored; the ones without a scrape use the state's parcel data. Sellable towns not in the
+    // aggregates are not scored at all.
+    var covered = agg.towns.map(function (t) { return t.town; }).sort();
+    var scraped = covered.filter(function (n) { return d.towns[n] && d.towns[n].scraped; });
+    var notScored = [];
+    d.territories.filter(sellable).forEach(function (t) { t.towns.forEach(function (n) { if (covered.indexOf(n) < 0 && notScored.indexOf(n) < 0) notScored.push(n); }); });
     var lim = $("#limit-scrape");
-    if (lim && unscraped.length) { lim.textContent = "Towns we haven't scraped yet (" + unscraped.join(", ") + ") use the state's parcel data until we finish."; lim.hidden = false; }
+    if (lim && covered.length > scraped.length) {
+      lim.textContent = "We score " + covered.length + " towns today. " + scraped.length + " of them (" + scraped.join(", ") + ") come from the town's own assessor records; the other " +
+        (covered.length - scraped.length) + " use the state's parcel data until we finish." +
+        (notScored.length ? " " + notScored.join(", ") + (notScored.length > 1 ? " aren't" : " isn't") + " scored yet." : "");
+      lim.hidden = false;
+    }
     return { min: Math.min.apply(null, counts), max: Math.max.apply(null, counts) };
   }
 
