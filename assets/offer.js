@@ -222,17 +222,11 @@
     if (building) note += " " + building + " more are marked Building: coming, not for sale yet.";
     $("#terr-note").textContent = note;
     var counts = open.map(function (t) { return t.towns.length; });
-    // Limits: every town in the aggregates is scored; the ones without a scrape use the state's parcel data. Sellable towns not in the
-    // aggregates are not scored at all.
-    var covered = agg.towns.map(function (t) { return t.town; }).sort();
-    var scraped = covered.filter(function (n) { return d.towns[n] && d.towns[n].scraped; });
-    var notScored = [];
-    d.territories.filter(sellable).forEach(function (t) { t.towns.forEach(function (n) { if (covered.indexOf(n) < 0 && notScored.indexOf(n) < 0) notScored.push(n); }); });
+    // Limits: fixed wording; only the town count follows site_aggregates.json. (offer.json's `scraped` flag means web-scraped, not
+    // "assessor records", so it is deliberately not used here.)
     var lim = $("#limit-scrape");
-    if (lim && covered.length > scraped.length) {
-      lim.textContent = "We score " + covered.length + " towns today. " + scraped.length + " of them (" + scraped.join(", ") + ") come from the town's own assessor records; the other " +
-        (covered.length - scraped.length) + " use the state's parcel data until we finish." +
-        (notScored.length ? " " + notScored.join(", ") + (notScored.length > 1 ? " aren't" : " isn't") + " scored yet." : "");
+    if (lim) {
+      lim.textContent = "We score " + agg.towns_covered + " towns today, using each town's own assessor records where the town has sent them, and the state's parcel data everywhere else. Chaplin isn't scored yet.";
       lim.hidden = false;
     }
     return { min: Math.min.apply(null, counts), max: Math.max.apply(null, counts) };
