@@ -35,10 +35,26 @@
     var idle = compact ? "Tap a town." : "Tap or hover a town to see its numbers.";
     info.textContent = idle;
 
+    var hasUnscored = false;
     var labels = s("g", { "class": "labels", "aria-hidden": "true" });   // its own top layer, so no town's outline can paint over a label
     Object.keys(geo.towns).forEach(function (name) {
       var t = byTown[name];
-      if (!t) return;
+      if (!t) {   // in the map but not in the aggregates (e.g. Chaplin): grey, unshaded, no counts
+        var u = s("g", { "class": "town unscored", tabindex: "0", role: "img", "aria-label": name + " \u00b7 Not scored yet" });
+        u.appendChild(s("path", { d: geo.towns[name].d }));
+        u.appendChild(s("title", {}, name + " \u00b7 Not scored yet"));
+        if (!compact) {
+          var ul = geo.towns[name].label;
+          labels.appendChild(s("text", { x: ul[0], y: ul[1] - 2, "class": "nm" }, name));
+          labels.appendChild(s("text", { x: ul[0], y: ul[1] + 13, "class": "tk sm" }, "Not scored"));
+        }
+        var showU = function () { info.textContent = name + " \u00b7 Not scored yet."; };
+        u.addEventListener("mouseenter", showU); u.addEventListener("focus", showU); u.addEventListener("click", showU);
+        u.addEventListener("mouseleave", function () { info.textContent = idle; });
+        svg.appendChild(u);
+        hasUnscored = true;
+        return;
+      }
       var taken = t.status === "taken";
       var g = s("g", { "class": "town" + (taken ? " taken" : ""), tabindex: "0", role: "img", "aria-label": line(t) });
       var p = s("path", { d: geo.towns[name].d });
@@ -60,7 +76,8 @@
     root.appendChild(svg);
     var legend = document.createElement("div");
     legend.className = "tmap-legend";
-    legend.innerHTML = '<span class="ramp" aria-hidden="true"></span><span>Fewer strong matches</span><span class="grow"></span><span>More (up to ' + int(max) + ')</span><span class="swatch-taken" aria-hidden="true"></span><span>Taken</span>';
+    legend.innerHTML = '<span class="ramp" aria-hidden="true"></span><span>Fewer strong matches</span><span class="grow"></span><span>More (up to ' + int(max) + ')</span><span class="swatch-taken" aria-hidden="true"></span><span>Taken</span>' +
+      (hasUnscored ? '<span class="swatch-unscored" aria-hidden="true"></span><span>Not scored yet</span>' : '');
     root.appendChild(legend);
     root.appendChild(info);
   }
