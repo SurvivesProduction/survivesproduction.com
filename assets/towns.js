@@ -42,16 +42,16 @@
   function svgChart(w, hgt, label) {
     return s("svg", { viewBox: "0 0 " + w + " " + hgt, "class": "chart", role: "img", "aria-label": label });
   }
-  var shortDate = function (iso) {
+  var shortDate = function (iso, month) {   /* the stat tile is narrow: "Dec 4, 2026" there, the full month elsewhere */
     var d = new Date(iso + "T12:00:00");
-    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    return d.toLocaleDateString("en-US", { month: month || "long", day: "numeric", year: "numeric" });
   };
 
   function stats(a) {
     var host = $("#stat-row"), oneIn = Math.round(a.homes_scored / a.strong_matches);
     [["Homes checked", int(a.homes_scored), 0, ""], ["Strong matches", int(a.strong_matches), 0, ""],
      ["Homes that made the cut", "1 in " + int(oneIn), 0, "That's why each territory goes to one crew.", "wide"],
-     ["Towns covered", String(a.towns_covered), 0, ""], ["Records as of", shortDate(a.as_of), 1, ""]].forEach(function (x) {
+     ["Towns covered", String(a.towns_covered), 0, ""], ["Records as of", shortDate(a.as_of, "short"), 1, ""]].forEach(function (x) {
       var kids = [h("span", { "class": "k", text: x[0] }), h("span", { "class": "v" + (x[2] ? " plain" : ""), text: x[1] })];
       if (x[3]) kids.push(h("span", { "class": "k note", text: x[3] }));
       host.appendChild(h("div", { "class": "stat" + (x[4] ? " " + x[4] : "") }, kids));

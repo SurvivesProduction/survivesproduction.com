@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-01",
- "towns_covered": 23,
- "homes_scored": 66340,
- "reachable_homes": 51237,
- "strong_matches": 2436,
+ "as_of": "2026-12-04",
+ "towns_covered": 25,
+ "homes_scored": 71209,
+ "reachable_homes": 54955,
+ "strong_matches": 2623,
  "strong_cutoff": 0.9,
  "bands": [
   "< 0.40",
@@ -106,14 +106,14 @@
   {
    "town": "Windham",
    "status": "open",
-   "homes_scored": 5118,
-   "reachable_homes": 3761,
+   "homes_scored": 5119,
+   "reachable_homes": 3762,
    "bands": [
     431,
-    1685,
+    1690,
     1559,
-    806,
-    364,
+    805,
+    361,
     180,
     93
    ],
@@ -258,6 +258,28 @@
    }
   },
   {
+   "town": "North Stonington",
+   "status": "open",
+   "homes_scored": 2038,
+   "reachable_homes": 1424,
+   "bands": [
+    226,
+    498,
+    528,
+    465,
+    145,
+    99,
+    77
+   ],
+   "strong_matches": 99,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 0
+   }
+  },
+  {
    "town": "Brooklyn",
    "status": "open",
    "homes_scored": 2411,
@@ -280,16 +302,38 @@
    }
   },
   {
+   "town": "Lebanon",
+   "status": "open",
+   "homes_scored": 2830,
+   "reachable_homes": 2293,
+   "bands": [
+    380,
+    790,
+    938,
+    475,
+    131,
+    88,
+    28
+   ],
+   "strong_matches": 88,
+   "coverage_pct": {
+    "year_built": 100,
+    "wall": 100,
+    "roof": 100,
+    "permits": 0
+   }
+  },
+  {
    "town": "Tolland",
    "status": "open",
    "homes_scored": 4923,
    "reachable_homes": 4500,
    "bands": [
     767,
-    1369,
-    1585,
-    956,
-    136,
+    1371,
+    1589,
+    951,
+    135,
     82,
     28
    ],
@@ -526,137 +570,137 @@
   "bin_width": 0.05,
   "counts": [
    0,
-   209,
-   458,
-   948,
-   1368,
-   1258,
-   1507,
-   2016,
-   3098,
-   5614,
-   8279,
-   9981,
-   7744,
-   5172,
-   3310,
-   3652,
-   4093,
-   3974,
-   2288,
-   1371
+   230,
+   509,
+   1044,
+   1464,
+   1337,
+   1619,
+   2167,
+   3320,
+   6065,
+   8901,
+   10639,
+   8219,
+   5509,
+   3642,
+   3980,
+   4367,
+   4246,
+   2429,
+   1522
   ],
   "strong_cutoff": 0.9
  },
  "decades": [
   {
    "label": "before 1800",
-   "homes": 1242,
+   "homes": 1364,
    "median_score": 0.92
   },
   {
    "label": "1800s",
-   "homes": 441,
-   "median_score": 0.89
+   "homes": 491,
+   "median_score": 0.88
   },
   {
    "label": "1810s",
-   "homes": 139,
+   "homes": 158,
    "median_score": 0.88
   },
   {
    "label": "1820s",
-   "homes": 239,
+   "homes": 258,
    "median_score": 0.89
   },
   {
    "label": "1830s",
-   "homes": 232,
-   "median_score": 0.88
+   "homes": 260,
+   "median_score": 0.89
   },
   {
    "label": "1840s",
-   "homes": 280,
-   "median_score": 0.87
+   "homes": 294,
+   "median_score": 0.88
   },
   {
    "label": "1850s",
-   "homes": 786,
+   "homes": 852,
    "median_score": 0.85
   },
   {
    "label": "1860s",
-   "homes": 629,
-   "median_score": 0.73
+   "homes": 645,
+   "median_score": 0.74
   },
   {
    "label": "1870s",
-   "homes": 1117,
-   "median_score": 0.77
+   "homes": 1146,
+   "median_score": 0.79
   },
   {
    "label": "1880s",
-   "homes": 1075,
-   "median_score": 0.7
+   "homes": 1112,
+   "median_score": 0.71
   },
   {
    "label": "1890s",
-   "homes": 1257,
+   "homes": 1270,
    "median_score": 0.72
   },
   {
    "label": "1900s",
-   "homes": 461,
+   "homes": 470,
    "median_score": 0.7
   },
   {
    "label": "1910s",
-   "homes": 1446,
-   "median_score": 0.69
+   "homes": 1468,
+   "median_score": 0.7
   },
   {
    "label": "1920s",
-   "homes": 2343,
+   "homes": 2387,
    "median_score": 0.69
   },
   {
    "label": "1930s",
-   "homes": 2255,
+   "homes": 2340,
    "median_score": 0.68
   },
   {
    "label": "1940s",
-   "homes": 3268,
+   "homes": 3400,
    "median_score": 0.66
   },
   {
    "label": "1950s",
-   "homes": 7404,
+   "homes": 7885,
    "median_score": 0.62
   },
   {
    "label": "1960s",
-   "homes": 8613,
-   "median_score": 0.62
+   "homes": 9555,
+   "median_score": 0.61
   },
   {
    "label": "1970s",
-   "homes": 8467,
+   "homes": 9214,
    "median_score": 0.57
   },
   {
    "label": "1980s",
-   "homes": 10635,
+   "homes": 11565,
    "median_score": 0.58
   },
   {
    "label": "1990s",
-   "homes": 7759,
+   "homes": 8320,
    "median_score": 0.46
   },
   {
    "label": "2000s",
-   "homes": 6205,
+   "homes": 6707,
    "median_score": 0.26
   }
  ]
