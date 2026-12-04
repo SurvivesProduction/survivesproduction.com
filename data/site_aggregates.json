@@ -3,7 +3,7 @@
  "towns_covered": 25,
  "homes_scored": 71209,
  "reachable_homes": 54955,
- "strong_matches": 2623,
+ "strong_matches": 2616,
  "strong_cutoff": 0.9,
  "bands": [
   "< 0.40",
@@ -263,20 +263,20 @@
    "homes_scored": 2038,
    "reachable_homes": 1424,
    "bands": [
-    226,
-    498,
-    528,
-    465,
-    145,
-    99,
-    77
+    229,
+    512,
+    546,
+    446,
+    141,
+    92,
+    72
    ],
-   "strong_matches": 99,
+   "strong_matches": 92,
    "coverage_pct": {
     "year_built": 100,
     "wall": 100,
     "roof": 100,
-    "permits": 0
+    "permits": 51
    }
   },
   {
@@ -570,25 +570,25 @@
   "bin_width": 0.05,
   "counts": [
    0,
-   230,
+   229,
    509,
-   1044,
-   1464,
+   1042,
+   1467,
    1337,
-   1619,
-   2167,
-   3320,
-   6065,
-   8901,
-   10639,
-   8219,
-   5509,
-   3642,
+   1621,
+   2168,
+   3328,
+   6061,
+   8911,
+   10648,
+   8227,
+   5510,
+   3631,
    3980,
-   4367,
-   4246,
-   2429,
-   1522
+   4359,
+   4242,
+   2418,
+   1521
   ],
   "strong_cutoff": 0.9
  },
@@ -621,7 +621,7 @@
   {
    "label": "1840s",
    "homes": 294,
-   "median_score": 0.88
+   "median_score": 0.87
   },
   {
    "label": "1850s",
