@@ -59,6 +59,18 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--green); outline-o
 
 /* Crew strip: routes the people this site is for */
 .crew-strip { border-bottom: 1px solid var(--line); background: var(--raised); }
+.clients { margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.clients-label { margin: 0 0 14px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.client-logos { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 18px 44px; }
+.client-logos a { display: block; opacity: .85; transition: opacity .2s ease, transform .2s ease; }
+.client-logos a:hover, .client-logos a:focus-visible { opacity: 1; transform: translateY(-2px); }
+.client-logos a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.client-logos img { display: block; height: 64px; width: auto; }
+.client-logos .logo-on-light { display: none; }
+.client-logos .roc img { height: 86px; margin-block: -11px; }
+html[data-theme="light"] .client-logos .logo-on-dark { display: none; }
+html[data-theme="light"] .client-logos .logo-on-light { display: block; }
+@media (max-width: 600px) { .client-logos img { height: 48px; } .client-logos .roc img { height: 66px; margin-block: -9px; } .client-logos { gap: 16px 32px; } }
 .crew-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 14px; }
 .crew-strip p { margin: 0; font-weight: 650; }
 .crew-strip .btn { padding: 0 18px; min-height: 44px; }
@@ -227,6 +239,19 @@ h3 {
         </div>
       </div>
 
+      <div class="hero-side">
+          <div class="clients" aria-labelledby="clients-title">
+            <p class="clients-label" id="clients-title">Websites we build and manage</p>
+            <ul class="client-logos">
+              <li><a href="https://neccbuilds.com" target="_blank" rel="noopener" aria-label="Northeast Corner Construction, neccbuilds.com">
+                <img class="logo-on-dark" src="/assets/clients/necc-light.webp" alt="" width="224" height="70">
+                <img class="logo-on-light" src="/assets/clients/necc-dark.webp" alt="" width="224" height="70">
+              </a></li>
+              <li class="roc"><a href="https://roctattoos.com" target="_blank" rel="noopener" aria-label="Roc Tattoos, roctattoos.com">
+                <img src="/assets/clients/roc.webp" alt="" width="155" height="85">
+              </a></li>
+            </ul>
+          </div>
       <figure class="log" aria-label="Field log from a contractor job-scorer build" style="margin:0">
         <header><span>field-log / contractor-job-scorer</span><span>northeast CT</span></header>
         <ol>
@@ -239,6 +264,7 @@ h3 {
         </ol>
         <footer>Full story: <a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">I Turned Free Town Records Into Contractor Leads</a></footer>
       </figure>
+      </div>
     </div>
   </section>
 
