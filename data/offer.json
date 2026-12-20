@@ -14,7 +14,7 @@
     { "id": "taken-1", "name": "Taken", "phase": "founding", "status": "taken", "towns": ["Killingly", "Woodstock", "Ashford"] },
     { "id": "east", "name": "East", "phase": "founding", "status": "open", "towns": ["Brooklyn", "Canterbury", "Plainfield"] },
     { "id": "north", "name": "North", "phase": "founding", "status": "open", "towns": ["Thompson", "Putnam", "Pomfret"] },
-    { "id": "west", "name": "West", "phase": "founding", "status": "open", "towns": ["Windham", "Hampton", "Chaplin", "Scotland"] }
+    { "id": "west", "name": "West", "phase": "founding", "status": "open", "towns": ["Windham", "Hampton", "Chaplin", "Scotland", "Lebanon"] }
   ],
   "towns": {
     "Killingly":  { "singleFamily": 6186, "permitData": true,  "scraped": true },
@@ -37,9 +37,10 @@
     "Ashford":    { "singleFamily": 1361, "permitData": true,  "scraped": true },
     "Eastford":   { "singleFamily": 770,  "permitData": false, "scraped": false },
     "Union":      { "singleFamily": 383,  "permitData": false, "scraped": false },
-    "Willington": { "singleFamily": 1714, "permitData": false, "scraped": false }
+    "Willington": { "singleFamily": 1714, "permitData": false, "scraped": false },
+    "Lebanon":    { "singleFamily": 2932, "permitData": false, "scraped": false }
   },
-  "townCountsSource": "CT statewide CAMA and Parcel Layer, single-family use codes, queried Nov 3, 2026. Killingly, Ashford, Eastford, Scotland and Voluntown report only a broad Residential code, so their counts may include some 2-family homes.",
+  "townCountsSource": "CT statewide CAMA and Parcel Layer, single-family use codes, queried Nov 3, 2026 (Lebanon: Dec 4, 2026; codes 1010, 101L, 101W, 1011). Killingly, Ashford, Eastford, Scotland and Voluntown report only a broad Residential code, so their counts may include some 2-family homes.",
   "townCountsSourceUrl": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0",
   "trialLog": {
     "updated": "2026-10-11",
