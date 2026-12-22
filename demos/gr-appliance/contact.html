@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-KA5Mc2avkK6/+CjapmP6WsLA8EbX3ngfHbrzOTNq50w='; style-src-attr 'unsafe-hashes' 'sha256-q3nqK4VzeI/SowYCYQ/tCfo056B/JMutuSpzbJbHczk='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex,nofollow">
+<title>Contact | G&amp;R Appliance Repair (demo)</title>
+<meta name="description" content="Demo prototype. Not live.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="demo-ribbon" role="note">Demo &mdash; not live</div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="images/logo.png" alt="G&amp;R Appliance Repair placeholder logo" width="160" height="48"><span>G&amp;R Appliance Repair</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap"><h1>Contact G&amp;R Appliance Repair</h1>
+<p>Phone: <a href="tel:5555550100">(555) 555-0100</a></p>
+<p><span class="chip">Sample</span> Sample: your town here</p>
+<h2>Hours</h2>
+<p><span class="chip">Sample</span> Sample hours: George's go here</p>
+
+<section id="request" class="panel" aria-labelledby="request-h">
+<h2 id="request-h">Request service</h2>
+<form class="demo-form" id="request-form" novalidate>
+<p><label for="req-appliance">Appliance</label>
+<select id="req-appliance" name="appliance"><option>Refrigerator</option><option>Washer</option><option>Dryer</option><option>Oven or range</option><option>Dishwasher</option></select></p>
+<p><label for="req-name">Your name</label><input id="req-name" name="name" type="text" autocomplete="off"></p>
+<p><label for="req-phone">Best phone number</label><input id="req-phone" name="phone" type="tel" autocomplete="off"></p>
+<p><label for="req-problem">What is it doing?</label><textarea id="req-problem" name="problem" rows="3"></textarea></p>
+<p class="form-error" id="request-error" role="alert" hidden>Please add your name and a phone number so we know who to call.</p>
+<p><button class="button" type="submit">Send request</button></p>
+</form>
+<div class="confirm" id="request-confirm" hidden tabindex="-1">
+<p class="tick" aria-hidden="true">&#10003;</p>
+<h3>Request received</h3>
+<p id="request-summary"></p>
+<p class="demo-flag">Demo: in the live version this lands in ServiceDesk</p>
+<p><button class="button ghost" type="button" id="request-reset">Start another</button></p>
+</div>
+</section>
+
+<section id="book" class="panel" aria-labelledby="book-h">
+<h2 id="book-h">Pick a day, then morning or afternoon</h2>
+<form class="demo-form" id="book-form" novalidate>
+<fieldset><legend>Step 1: pick a day</legend>
+<div class="pick" id="day-options">
+<label class="pickopt"><input type="radio" name="day" value="1"><span>Day one</span></label>
+<label class="pickopt"><input type="radio" name="day" value="2"><span>Day two</span></label>
+<label class="pickopt"><input type="radio" name="day" value="3"><span>Day three</span></label>
+</div></fieldset>
+<fieldset><legend>Step 2: choose a window</legend>
+<div class="pick">
+<label class="pickopt"><input type="radio" name="window" value="Morning"><span>Morning</span></label>
+<label class="pickopt"><input type="radio" name="window" value="Afternoon"><span>Afternoon</span></label>
+</div></fieldset>
+<p>Step 3: confirm</p>
+<p><button class="button" type="submit" id="book-submit" disabled>Confirm booking</button></p>
+</form>
+<div class="confirm" id="book-confirm" hidden tabindex="-1">
+<p class="tick" aria-hidden="true">&#10003;</p>
+<h3>You're booked</h3>
+<p id="book-summary"></p>
+<p class="demo-flag">Demo: in the live version this lands in ServiceDesk</p>
+<p><button class="button ghost" type="button" id="book-reset">Book another</button></p>
+</div>
+</section>
+
+<h2>Brands</h2>
+<p class="chiprow"><span class="chip">Sample</span> <span class="chipline">Brands George works on go here</span></p>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>G&amp;R Appliance Repair &middot; <a href="tel:5555550100">(555) 555-0100</a></p>
+<p class="demo-note">Demo for George &mdash; not live. Everything marked <span class="chip">Sample</span> is a placeholder.</p>
+</div></footer>
+<a class="callbar" href="tel:5555550100">Tap to call (555) 555-0100</a>
+<script src="demo.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0c2cd917393f4cdaa7b506c4ef9d6d92"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

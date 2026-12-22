@@ -1,0 +1,55 @@
+/* Victory Bar & Cigar demo mock-up. Self-hosted only: no web fonts. */
+:root{--bg:#14100d;--card:#1f1813;--ink:#f1e8da;--mute:#b9a98f;--gold:#d9a83f;--green:#2f6b4a;--red:#a4332b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Georgia,'Times New Roman',serif}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 48px;border-bottom:1px solid #3a2f25;gap:12px;flex-wrap:wrap}
+.top img{height:56px;border-radius:6px}
+.nav{display:flex;gap:22px;font:600 15px -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
+.call{background:var(--gold);color:#1a1209;padding:10px 20px;border-radius:6px;font:700 16px -apple-system,Helvetica,Arial,sans-serif;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding:72px 48px;align-items:center;background:radial-gradient(1200px 500px at 20% 0,#2b1f16,var(--bg))}
+.hero h1{font-size:56px;line-height:1.05;margin:0 0 16px;font-weight:700}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{font-size:21px;color:var(--mute);margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn2{border:2px solid var(--gold);color:var(--gold);padding:10px 20px;border-radius:6px;font:700 16px -apple-system,Helvetica,Arial,sans-serif;text-decoration:none}
+.hero img{width:100%;border-radius:10px;border:1px solid #3a2f25;display:block}
+.open{display:flex;gap:28px;flex-wrap:wrap;padding:18px 48px;background:var(--green);font:600 16px -apple-system,Helvetica,Arial,sans-serif}
+.sec{padding:60px 48px}
+.sec h2{font-size:34px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;font-size:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid #3a2f25;border-radius:10px;padding:22px}
+.card h3{margin:0 0 8px;font-size:22px;color:var(--gold)}
+.award{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;background:var(--card);border-radius:12px;padding:28px;border:1px solid #3a2f25}
+.award img{width:100%;border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid #4a3c2d;border-radius:999px;padding:6px 14px;font:15px -apple-system,Helvetica,Arial,sans-serif;color:var(--ink)}
+.letter{max-width:760px;font-style:italic;font-size:21px}
+.sig{color:var(--mute);font-style:normal;font-size:17px}
+.mem{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.mem img{width:100%;height:300px;object-fit:cover;border-radius:10px;border:1px solid #3a2f25}
+.cap{font:14px -apple-system,Helvetica,Arial,sans-serif;color:var(--mute);margin-top:6px}
+.ph{border:2px dashed #6a5a45;border-radius:10px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:14px;font:15px -apple-system,Helvetica,Arial,sans-serif}
+footer{background:#0c0907;padding:30px 48px;color:var(--mute);font:15px/1.6 -apple-system,Helvetica,Arial,sans-serif}
+@media(max-width:700px){body{font-size:17px}
+.top{padding:12px 16px}
+.nav{display:none}
+.hero{grid-template-columns:1fr;padding:36px 16px;gap:24px}
+.hero h1{font-size:36px}
+.open{padding:14px 16px;gap:8px 20px}
+.sec{padding:36px 16px}
+.g3,.mem,.award{grid-template-columns:1fr}
+footer{padding:24px 16px}
+}
+
+.alt{background:#1a1410}.mt{margin-top:14px}
+html{scroll-behavior:smooth}
+.sec,.card{scroll-margin-top:84px}
+.nav a{color:var(--mute);text-decoration:none;padding:8px 0;display:inline-block}.nav a:hover,.nav a:focus-visible{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo-ribbon{position:fixed;top:0;left:0;right:0;z-index:20;height:26px;line-height:26px;background:var(--gold);color:#1a1209;text-align:center;font:700 12px -apple-system,Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+body{padding-top:26px}
+.top{position:sticky;top:26px;z-index:10;background:var(--bg)}
+@media(max-width:700px){.top{position:static}.top img{height:44px}.nav{display:flex;order:3;width:100%;gap:18px;overflow-x:auto;font-size:14px;padding-bottom:2px}.nav a{white-space:nowrap}.call{padding:10px 14px;font-size:15px}.sec,.card{scroll-margin-top:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
