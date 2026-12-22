@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -99,26 +99,49 @@ class OutputsTest(unittest.TestCase):
         self.assertFalse(FORBIDDEN.search("maintain said again"))
 
 
+def same_pixels(path_a, path_b):
+    a = Image.open(path_a).convert("RGBA")
+    b = Image.open(path_b).convert("RGBA")
+    return a.size == b.size and ImageChops.difference(a, b).getbbox(alpha_only=False) is None
+
+
 class DeterminismTest(unittest.TestCase):
-    def test_two_runs_byte_identical_and_match_committed(self):
+    def _regen_twice(self):
         import contextlib
         import io
-        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
-            with contextlib.redirect_stdout(io.StringIO()):
-                make_brand.main(a)
-                make_brand.main(b)
-            for name in make_brand.OUTPUTS:
-                da = open(os.path.join(a, name), "rb").read()
-                db = open(os.path.join(b, name), "rb").read()
-                self.assertEqual(da, db, name)
-                self.assertEqual(da, open(os.path.join(OUT, name), "rb").read(), "committed " + name)
+        a = tempfile.TemporaryDirectory()
+        b = tempfile.TemporaryDirectory()
+        with contextlib.redirect_stdout(io.StringIO()):
+            make_brand.main(a.name)
+            make_brand.main(b.name)
+        return a, b
 
-    def test_negative_control_different_content_differs(self):
-        with tempfile.TemporaryDirectory() as a:
-            Image.new("RGB", (4, 4), NAVY).save(os.path.join(a, "x.png"))
-            Image.new("RGB", (4, 4), make_brand.RED).save(os.path.join(a, "y.png"))
-            self.assertNotEqual(open(os.path.join(a, "x.png"), "rb").read(),
-                                open(os.path.join(a, "y.png"), "rb").read())
+    def test_two_runs_same_environment_byte_identical(self):
+        a, b = self._regen_twice()
+        with a, b:
+            for name in make_brand.OUTPUTS:
+                self.assertEqual(open(os.path.join(a.name, name), "rb").read(),
+                                 open(os.path.join(b.name, name), "rb").read(), name)
+
+    def test_regenerated_pixels_match_committed(self):
+        # Pixels, not bytes: cairo/zlib builds differ across machines.
+        a, b = self._regen_twice()
+        with a, b:
+            for name in make_brand.OUTPUTS:
+                self.assertTrue(same_pixels(os.path.join(a.name, name), os.path.join(OUT, name)),
+                                "committed " + name)
+
+    def test_negative_control_one_pixel_difference_is_caught(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(OUT, "og-1200x630.png")
+            img = Image.open(src).convert("RGBA")
+            x = os.path.join(d, "x.png")
+            img.save(x)
+            self.assertTrue(same_pixels(src, x))  # control: identical pixels pass
+            img.putpixel((3, 3), (NAVY[0] + 1, NAVY[1], NAVY[2], 255))  # off by 1 in one channel
+            y = os.path.join(d, "y.png")
+            img.save(y)
+            self.assertFalse(same_pixels(src, y))
 
 
 if __name__ == "__main__":
