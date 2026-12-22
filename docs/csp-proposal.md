@@ -34,3 +34,8 @@ object-src 'none'; base-uri 'self'; form-action 'self'
 ## Limits (meta tag)
 `frame-ancestors`, `report-uri`/`report-to` and `sandbox` are ignored in a meta CSP; need a real header (not possible on static GitHub Pages).
 `data:` in img-src is for the inline SVG favicon. Unverified, check first: Cloudflare may inject its own inline script at the edge if Web Analytics auto-injection is on (not seen in the repo files); the static beacon tag already present would then double-report. Verify on the live site after deploy.
+
+## Update (sec-headers, Dec 22)
+All inline JavaScript now lives in `assets/*.js` (theme-init, leads-redirect, index-offer-claim, jobs-*), so `script-src` carries no hashes
+and the inline-code inventory above is out of date for scripts (style hashes unchanged). A `<meta name="referrer">` is also generated.
+Guard: `python3 tests/headers/check_headers.py` (+ `--selftest`). Host-level items: `docs/headers-host-level.md`.
