@@ -1,17 +1,6 @@
 /* v3: Orbit brand, live Orbit layers, nav, explainer, new sections */
 body{--green:#3ddc84;--red:#ff5a5f;--ink:#0a1424}
 .logo{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 8px #3ddc8455)}
-header .brand span{line-height:1.05}
-header .brand br.m{display:none}
-header nav{display:flex;gap:clamp(14px,1.8vw,30px);font-size:14px;font-weight:560;color:#d6e2ef;margin-right:clamp(6px,1.5vw,24px)}
-header nav a:hover{color:#fff}
-.menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;border:1px solid #476280;border-radius:40px;min-height:40px;display:flex;align-items:center;padding:0 14px}
-.menu summary::-webkit-details-marker{display:none}
-.menu div{position:absolute;right:0;top:48px;display:grid;gap:4px;background:#0c1a2df7;border:1px solid #2c4058;border-radius:14px;padding:10px;min-width:180px}
-.menu div a{padding:10px 12px;border-radius:8px}
-.menu div a:hover{background:#16263c;text-decoration:none}
-#skip{background:var(--gold);color:var(--ink)}
 .radio{display:flex;align-items:center;gap:8px}
 #radio{border:1px solid #476280;background:#0c192bd9;color:#fff;min-width:44px;padding:0 14px}
 #radio[aria-pressed=true]{border-color:var(--green);color:var(--green)}
@@ -78,13 +67,10 @@ footer a:first-of-type{margin-left:0}
 footer nav a{color:var(--blue)}
 .credit{margin:0;font-size:13px!important;color:#8da2b8;max-width:none}
 
-@media(max-width:1100px){header nav{display:none}.menu{display:block}}
 @media(max-width:760px){
  .logo{width:24px;height:24px}
- header .brand br.m{display:inline}
  .radio .lbl,#volume{display:none!important}
  #radio{padding:0 10px}
- #swap{padding:0 10px}
  .motion #tracker{width:150px;right:10px;top:74px;bottom:auto;padding:6px}
  #tracker p{font-size:11px}#tracker p span{font-size:9.5px}#tracker strong{font-size:12px}
  #how{grid-template-columns:1fr}
@@ -99,11 +85,10 @@ footer nav a{color:var(--blue)}
 @media(max-width:760px){
  #how{grid-template-columns:1fr}
  .how-map canvas{aspect-ratio:1}
- #swap,#skip{white-space:nowrap;font-size:11.5px;padding:0 10px;min-height:38px}
+ #swap{white-space:nowrap;font-size:11.5px;padding:0 10px;min-height:38px}
  .motion .controls{gap:12px;font-size:12px;white-space:nowrap}
  .motion .controls #play{padding:0 12px;min-height:38px}
 }
-@media(max-width:480px){header .brand span{display:none}}
 /* Months-later interlude */
 #interlude{display:none}
 .motion #interlude{display:grid;place-items:end center;position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;padding-bottom:13svh}
@@ -134,25 +119,18 @@ footer nav a{color:var(--blue)}
 .slam>div:last-child li:before{background:var(--green);box-shadow:0 0 10px #3ddc8499}
 .slam b{color:#fff}
 .terms{font-size:15px!important;margin-top:28px;color:#9fb3c8}
-/* Nav dropdown */
-header nav{align-items:center}
-.drop{position:relative}
-.drop summary{list-style:none;cursor:pointer}
-.drop summary::-webkit-details-marker{display:none}
-.drop summary:after{content:" ▾";font-size:11px}
-.drop div{position:absolute;top:30px;left:-12px;display:grid;gap:2px;background:#0c1a2df7;border:1px solid #2c4058;border-radius:12px;padding:8px;min-width:160px}
-.drop div a{padding:9px 12px;border-radius:8px}
-.drop div a:hover{background:#16263c;text-decoration:none}
+@keyframes cta-pulse{0%{box-shadow:0 0 0 0 rgba(255,188,120,.55)}70%{box-shadow:0 0 0 12px rgba(255,188,120,0)}100%{box-shadow:0 0 0 0 rgba(255,188,120,0)}}
+/* Calm version: the controls bar shows only the switch back to the motion version */
+body:not(.motion) .controls{display:flex;position:static;padding:0 var(--pad) 28px}
+body:not(.motion) .controls>:not(#swap){display:none}
 .logo{width:34px;height:34px}
 @media(max-width:760px){.slam{grid-template-columns:1fr}.logo{width:28px;height:28px}}
 /* Obvious next steps: the contact button breathes, the pause button glows while the story plays */
-@keyframes cta-pulse{0%{box-shadow:0 0 0 0 rgba(255,188,120,.55)}70%{box-shadow:0 0 0 12px rgba(255,188,120,0)}100%{box-shadow:0 0 0 0 rgba(255,188,120,0)}}
-#skip{animation:cta-pulse 2.6s ease-out infinite}
 .motion .controls #play{min-height:46px;padding:0 22px;font-size:14px}
 .autoplay .controls #play{border-color:var(--gold);color:var(--gold);animation:cta-pulse 2.6s ease-out infinite}
 .autoplay .controls #play:after{content:"  · scroll anytime to take over";font-weight:500;color:#9fb3c8;font-size:12px;margin-left:6px}
 @media(max-width:760px){.autoplay .controls #play:after{content:none}}
-@media(prefers-reduced-motion:reduce){#skip,.autoplay .controls #play{animation:none}}
+@media(prefers-reduced-motion:reduce){.autoplay .controls #play{animation:none}}
 /* Grand-slam pop cards that ride along with the film */
 #pops{display:none}
 .motion #pops{display:block;position:absolute;right:max(16px,2vw);top:96px;width:clamp(230px,20vw,300px);z-index:4;pointer-events:none}
@@ -200,36 +178,53 @@ header nav{align-items:center}
  .motion .controls>*{flex:none}
  .pop em{position:static;display:block;margin-bottom:2px}
 }
-/* Light mode (readability option). The film stage and Orbit panels stay dark. */
-#theme{border:1px solid #476280;background:#0c192bd9;color:#fff;min-width:44px;padding:0 14px}
-body.light{background:#f5f7fb;color:#0d1b2e}
-.light header{background:linear-gradient(#f5f7fbf7,#f5f7fbe6)}
-.light header .brand,.light header nav,.light header nav a,.light .drop summary{color:#0d1b2e}
-.light .drop div,.light .menu div{background:#fff;border-color:#cfd8e3}
-.light .drop div a,.light .menu div a{color:#0d1b2e}
-.light #swap,.light #theme,.light .menu summary{background:#fff;color:#0d1b2e;border-color:#9fb0c3}
-.light .plain{background:#f5f7fb;border-top-color:#dde4ee}
-.light .plain h2,.light .plain h3,.light .slam b,.light .who b{color:#0d1b2e}
-.light .plain p,.light .slam li,.light .offers p,.light .terms{color:#33475e}
-.light .plain small,.light #links li.phase{color:#1a6aa0}
-.light em{color:#b5650d}
-.light .slam>div,.light .stats li{background:#fff;border-color:#d4dde8}
-.light .stats li{color:#33475e}.light .stats b{color:#b5650d}
-.light #links button{color:#33475e}.light #links button b{color:#0d1b2e}.light #links button span{color:#33475e}
-.light #links button[aria-current=step]{background:#fff;outline-color:#e0a25d}
-.light #links button:before{border-color:#9fb0c3}
-.light .how-map{background:#0a1424;border-radius:18px;padding:8px}
-.light #how{background:#f5f7fb}
-.light .band{background:linear-gradient(100deg,#e3f5ea,#eef3fa 60%)}
-.light .btn.ghost{color:#0d1b2e;border-color:#7d93ab}
-.light fieldset label{background:#e6ecf3;color:#0d1b2e}
-.light #fields input{background:#fff;color:#0d1b2e;border-color:#9fb0c3}
-.light .pair a,.light .more a,.light #contact p a,.light #back{color:#1a6aa0}
-.light footer{background:#eef2f7;border-top-color:#dde4ee;color:#0d1b2e}
-.light footer .brand{color:#0d1b2e}.light footer nav a{color:#1a6aa0}.light .credit{color:#5b6f86}
-@media(max-width:760px){#theme .lbl{display:none}#theme{padding:0 10px;min-height:38px}}
+/* Light mode. A real light palette (brand.css tokens), not an inversion: off-white page, navy text, darkened green/gold/blue accents (WCAG AA).
+   The film stage, pop cards, tracker, subtitles and the Orbit maps stay dark: the stage is a rounded "screen" with a soft shadow. */
+body.light{background:#f5f8fc;color:#0d1b2e;color-scheme:light;--gold:#8f5600;--blue:#16609a;--green:#0b7a46}
+body.light .stage{--gold:#ffbc78;--blue:#a3e5fc;--green:#3ddc84;color:#f7f8fb}
+body.light .stage a{color:inherit}
+body.light #start{background:#f5f8fc}
+body.light .stage{background:#071120;margin:calc(var(--nav-h) + 12px) clamp(10px,2vw,28px) 0;border-radius:22px;box-shadow:0 22px 50px -14px #0d1b2e66,0 3px 10px #0d1b2e26;border:1px solid #0d1b2e33}
+body.light.motion .stage{top:calc(var(--nav-h) + 12px);height:calc(100svh - var(--nav-h) - 24px);margin-bottom:calc(-1 * (var(--nav-h) + 12px))}   /* keeps story.js's scroll length (story height - stage height) equal to the pinned range */
+body.light:not(.motion) #cover{min-height:calc(100svh - var(--nav-h) - 24px)}
+body.light #cover{padding-top:48px}
+body.light .plain{background:#f5f8fc;border-top-color:#d3dbe6}
+body.light .plain h2,body.light .plain h3,body.light .slam b,body.light .who b{color:#0d1b2e}
+body.light .plain p,body.light .slam li,body.light .offers p,body.light .terms,body.light .credit{color:#34475f}
+body.light .plain small,body.light #links li.phase{color:#16609a}
+body.light .plain em{color:#8f5600}
+body.light .slam>div,body.light .stats li{background:#fff;border-color:#d3dbe6;box-shadow:0 8px 24px -14px #0d1b2e33}
+body.light .slam>div:first-child{border-top-color:#d98a1c}
+body.light .slam>div:last-child{border-top-color:#0b7a46}
+body.light .slam li:before{background:#d98a1c;box-shadow:none}
+body.light .slam>div:last-child li:before{background:#0b7a46}
+body.light .stats li{color:#34475f;box-shadow:none}
+body.light .stats b{color:#8f5600}
+body.light #links button{color:#34475f}
+body.light #links button b{color:#0d1b2e}
+body.light #links button span{color:#34475f}
+body.light #links button:before{border-color:#76889f}
+body.light #links button[aria-current=step]{background:#fff;outline:1px solid #d98a1c;box-shadow:0 8px 24px -14px #0d1b2e33}
+body.light #links button[aria-current=step]:before,body.light #links button.done:before{background:#f2a541;border-color:#f2a541;color:#0a1424}
+body.light #links button:focus-visible{outline-color:#16609a}
+body.light #how{background:#f5f8fc}
+body.light .how-map canvas{background:radial-gradient(ellipse at 50% 50%,#10213a,#081222 78%);border-radius:20px;box-shadow:0 22px 50px -14px #0d1b2e66,0 3px 10px #0d1b2e26}
+body.light .band{background:linear-gradient(100deg,#e2f4ea,#edf2f9 60%)}
+body.light .btn{background:#f2a541;color:#0a1424}
+body.light .btn.ghost{background:transparent;color:#0d1b2e;border:1px solid #76889f}
+body.light .stage .btn.ghost{color:#fff;border-color:#5d7894}
+body.light fieldset label{background:#e6edf5;color:#0d1b2e}
+body.light fieldset label:has(:checked){outline-color:#16609a}
+body.light #fields input{background:#fff;color:#0d1b2e;border-color:#76889f}
+body.light #fields label{color:#0d1b2e}
+body.light .more a,body.light .pair>a,body.light #contact p a,body.light #back{color:#16609a}
+body.light .headshot{border-color:#0b7a46}
+body.light footer{background:#eaf0f7;border-top-color:#d3dbe6;color:#0d1b2e}
+body.light footer .brand{color:#0d1b2e}
+body.light footer nav a{color:#16609a}
+body.light footer .logo{filter:none}
+body.light a:focus-visible,body.light button:focus-visible,body.light input:focus-visible{outline-color:#16609a}
+body.light .stage a:focus-visible,body.light .stage button:focus-visible{outline-color:#a3e5fc}
 #links button span{transition:none}
 #links{padding-bottom:30vh}
-#theme svg{height:15px;width:15px;flex:none}
-#theme{gap:4px}
 .motion.interlude #narr.on{opacity:0}

@@ -117,23 +117,4 @@
   if (document.body.classList.contains('motion') && !reduce.matches) {
     setTimeout(() => { if (scrollY < 5 && !auto && document.body.classList.contains('motion')) playBtn.click(); }, 2600);
   }
-
-  // Light mode for readability: the film stays dark, everything else switches. Remembered on this device.
-  const themeBtn = q('#theme'), TKEY = 'sp-theme';
-  function setTheme(light) {
-    document.body.classList.toggle('light', light);
-    themeBtn.setAttribute('aria-pressed', String(light));
-    themeBtn.title = light ? 'Switch to dark mode' : 'Switch to light mode';
-    themeBtn.querySelector('.lbl').textContent = light ? ' Dark' : ' Light';
-  }
-  let savedTheme = ''; try { savedTheme = localStorage.getItem(TKEY) || ''; } catch (e) {}
-  setTheme(savedTheme === 'light');
-  themeBtn.addEventListener('click', () => {
-    const light = !document.body.classList.contains('light');
-    setTheme(light); try { localStorage.setItem(TKEY, light ? 'light' : 'dark'); } catch (e) {}
-  });
-
-  // Mobile menu closes after a pick.
-  const menu = q('.menu');
-  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 })();

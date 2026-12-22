@@ -1,0 +1,77 @@
+/* Shared site header (home, calm, offer, jobs, towns, privacy, leads). One component, one stylesheet.
+   Markup: tools/build_header.py. Behaviour: assets/nav.js. Load this file LAST on every page.
+   Desktop (>= BREAKPOINT) shows the whole nav in the bar; below it the nav is a full-width panel behind the hamburger.
+   BREAKPOINT = 1080px: the full nav measured 1062px at its narrowest one-row fit (1058 on offer/jobs), rounded up for font-metric margin (tests/nav/nav.test.js re-measures). */
+:root{--nav-h:64px;--nav-pad:clamp(16px,3vw,48px)}
+html{scrollbar-gutter:stable}
+body.nav-open{overflow:hidden}
+
+.sp-header{
+  --hd-bg:#081222f2;--hd-line:#2a364c;--hd-text:#d6e2ef;--hd-strong:#fff;--hd-accent:#ffbc78;
+  --hd-btn-line:#5d7894;--hd-panel:#0b1829;--hd-hover:#16263c;--hd-cta:#ffbc78;--hd-cta-ink:#0a1424;--hd-focus:#a3e5fc;
+  position:sticky;top:0;z-index:50;box-sizing:border-box;height:var(--nav-h);margin:0;
+  display:flex;align-items:center;gap:12px;padding:0 var(--nav-pad);
+  border-bottom:1px solid var(--hd-line);font:500 14px/1.2 Inter,system-ui,sans-serif;color:var(--hd-text);
+}
+body.light .sp-header{
+  --hd-bg:#fffffff2;--hd-line:#d3dbe6;--hd-text:#1c3149;--hd-strong:#0d1b2e;--hd-accent:#7a4a00;
+  --hd-btn-line:#76889f;--hd-panel:#ffffff;--hd-hover:#eef3f9;--hd-cta:#f2a541;--hd-cta-ink:#0a1424;--hd-focus:#16609a;
+}
+/* The bar background sits on a pseudo-element so the header itself has no backdrop/filter (those would trap the fixed panel). */
+.sp-header:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hd-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Home: the story stage sits under the bar, so the bar overlays instead of taking space (same height). */
+body.sp-home .sp-header{position:fixed;left:0;right:0}
+.sp-header a,.sp-header button{font:inherit;-webkit-tap-highlight-color:transparent}
+.sp-header a:focus-visible,.sp-header button:focus-visible{outline:3px solid var(--hd-focus);outline-offset:2px;border-radius:8px}
+
+.sp-header .brand{display:flex;align-items:center;gap:10px;margin:0 auto 0 0;flex:none;min-height:44px;color:var(--hd-strong);text-decoration:none;font-weight:700;letter-spacing:-.04em;font-size:15px;line-height:1.05}
+.sp-header .brand img{display:block;width:32px;height:32px;flex:none}
+.sp-header .brand br{display:inline}
+#sp-header .talk{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:40px;background:var(--hd-cta);color:var(--hd-cta-ink);font-weight:650;font-size:14px;white-space:nowrap;text-decoration:none;border:0;animation:none;flex:none}
+#sp-header .talk:hover{filter:brightness(1.06);text-decoration:none}
+#sp-header .talk-panel{display:none}
+
+.sp-header .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--hd-btn-line);border-radius:40px;background:transparent;color:var(--hd-strong);cursor:pointer}
+.sp-header .bars,.sp-header .bars:before,.sp-header .bars:after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,background .2s}
+.sp-header .bars{position:relative}
+.sp-header .bars:before,.sp-header .bars:after{content:"";position:absolute;left:0}
+.sp-header .bars:before{top:-6px}.sp-header .bars:after{top:6px}
+.sp-header.is-open .bars{background:transparent}
+.sp-header.is-open .bars:before{transform:translateY(6px) rotate(45deg)}
+.sp-header.is-open .bars:after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---- panel (below the breakpoint) ---- */
+.sp-header .sp-nav{display:none;position:fixed;z-index:2;top:var(--nav-h);left:0;right:0;box-sizing:border-box;
+  max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;
+  flex-direction:column;align-items:stretch;gap:0;padding:6px var(--nav-pad) 22px;background:var(--hd-panel);
+  border-bottom:1px solid var(--hd-line);box-shadow:0 24px 40px #0007;font-size:17px}
+.sp-header.is-open .sp-nav{display:flex}
+.sp-header.is-open:after{content:"";position:fixed;z-index:1;top:var(--nav-h);left:0;right:0;bottom:0;background:#030a14b3}
+body.light .sp-header.is-open:after{background:#0d1b2e66}
+.sp-header .sp-nav a{display:flex;align-items:center;min-height:50px;padding:0 6px;color:var(--hd-text);text-decoration:none;font-weight:560;border-bottom:1px solid var(--hd-line)}
+.sp-header .sp-nav a:hover{background:var(--hd-hover)}
+.sp-header .sp-nav a[aria-current=page]{color:var(--hd-accent)}
+.sp-header .grp{display:block}
+.sp-header .grp-label{display:block;padding:16px 6px 4px;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--hd-text);opacity:.85}
+.sp-header .grp a{padding-left:20px}
+.sp-header .theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:0 16px;border:1px solid var(--hd-btn-line);border-radius:40px;background:transparent;color:var(--hd-strong);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer}
+#sp-header .sp-nav .talk-panel{display:flex;margin-top:10px;min-height:48px;border-bottom:0;color:var(--hd-cta-ink);font-size:16px}
+#sp-header .sp-nav .talk-panel:hover{background:var(--hd-cta)}
+
+/* Narrow phones: the name stacks on two lines so logo + Inquire + button fit at 360px. */
+@media(min-width:480px){.sp-header .brand br{display:none}.sp-header .brand{font-size:clamp(16px,1.4vw,20px)}.sp-header{gap:16px}}
+
+/* ---- full nav in the bar (>= breakpoint) ---- */
+@media(min-width:1080px){
+  .sp-header .menu-btn,#sp-header .sp-nav .talk-panel,.sp-header .grp-label{display:none}
+  .sp-header.is-open:after{display:none}
+  body.nav-open{overflow:visible}
+  .sp-header .sp-nav{display:flex;position:static;z-index:auto;flex-direction:row;align-items:center;gap:clamp(14px,1.6vw,26px);
+    max-height:none;overflow:visible;padding:0;background:none;border:0;box-shadow:none;font-size:14px;white-space:nowrap;flex:none}
+  .sp-header .grp{display:contents}
+  .sp-header .sp-nav a{display:inline-flex;min-height:44px;padding:0;border:0;font-weight:560}
+  .sp-header .sp-nav a:hover{background:none;color:var(--hd-strong)}
+  .sp-header .grp a{padding:0}
+  .sp-header .theme-toggle{min-height:40px;margin:0 0 0 4px;padding:0 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.sp-header .bars,.sp-header .bars:before,.sp-header .bars:after{transition:none}}
