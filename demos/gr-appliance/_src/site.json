@@ -1,0 +1,28 @@
+{
+  "name": "G&R Appliance Repair",
+  "trade": "Appliance repair",
+  "town": "[confirm with George]",
+  "url": "https://grappliance.com",
+  "phone": "(555) 555-0100 [confirm with George]",
+  "description": "Demo site for G&R Appliance Repair: tap to call, request service, pick morning or afternoon. Demo for George, not live.",
+  "about": [
+    "Demo page. Years in business, owner name and service history: [confirm with George]."
+  ],
+  "hours": [
+    {"days": "[confirm with George]", "hours": "[confirm with George]"}
+  ],
+  "services": [
+    {"name": "Refrigerators", "description": "[confirm with George]"},
+    {"name": "Washers", "description": "[confirm with George]"},
+    {"name": "Dryers", "description": "[confirm with George]"},
+    {"name": "Ovens and ranges", "description": "[confirm with George]"},
+    {"name": "Dishwashers", "description": "[confirm with George]"}
+  ],
+  "colors": {"background": "#ffffff", "text": "#16212e", "accent": "#1b3a5c"},
+  "logo": {"path": "images/logo.png", "alt": "Placeholder logo for G&R Appliance Repair demo"},
+  "photos": [
+    {"path": "images/photo-1.png", "alt": "Neutral placeholder pattern, not a photo of the shop"},
+    {"path": "images/photo-2.png", "alt": "Neutral placeholder pattern, not a photo of a repair"}
+  ],
+  "booking": true
+}
