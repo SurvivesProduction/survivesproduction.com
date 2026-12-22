@@ -1,4 +1,4 @@
-# Local check for the two demos. Needs: pip install playwright; playwright install chromium. Run from repo root: python3 demos/verify_demos.py (set CHROMIUM_PATH to use a preinstalled Chromium). Network is faked: the Cloudflare beacon is answered locally.
+# Local check for the G&R demo (Victory has verify_victory.py). Needs: pip install playwright; playwright install chromium. Run from repo root: python3 demos/verify_demos.py (set CHROMIUM_PATH to use a preinstalled Chromium). Cloudflare beacon is faked locally.
 import subprocess,time,sys,json
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -73,25 +73,6 @@ with sync_playwright() as p:
             check(f'{tag} gr {f} ribbon+noindex',pg.is_visible('.demo-ribbon') and pg.locator('meta[name=robots][content="noindex,nofollow"]').count()==1)
             check(f'{tag} gr {f} no bracket text',('[confirm' not in pg.content()))
             check(f'{tag} gr {f} no horizontal scroll',pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
-        # --- Victory
-        pg.goto(B+'victory-cigar/index.html')
-        pg.screenshot(path=SH+f'victory-cigar-{tag}.png')
-        pg.screenshot(path=SH+f'victory-cigar-{tag}-full.png',full_page=True)
-        for a in ['cigars','bar','fenway','events','lounge']:
-            pg.goto(B+'victory-cigar/index.html')
-            pg.click(f'.nav a[href="#{a}"]'); time.sleep(.8)
-            top=pg.evaluate(f'document.getElementById("{a}").getBoundingClientRect().top')
-            check(f'{tag} vc nav #{a} scrolls to section',pg.url.endswith('#'+a) and -5<=top<=pg.viewport_size["height"]-100,str(round(top)))
-        for t,a in [('Hours & directions','visit'),('See the humidors','cigars')]:
-            pg.goto(B+'victory-cigar/index.html'); pg.click(f'.hero a:text-is("{t}")'); time.sleep(.6)
-            check(f'{tag} vc button {t}',pg.url.endswith('#'+a))
-        check(f'{tag} vc tel href',pg.eval_on_selector('a.call','e=>e.getAttribute("href")')=='tel:+15087564747')
-        pg.goto(B+'victory-cigar/index.html')
-        im=pg.evaluate('Array.from(document.images).map(i=>[i.getAttribute("src"),i.naturalWidth,i.alt.length>0])')
-        check(f'{tag} vc images load + alt',all(w>0 and a for _,w,a in im),str(im))
-        check(f'{tag} vc no inline style/script',pg.evaluate('''()=>!document.querySelector('[style]')&&!Array.from(document.scripts).some(s=>!s.src)'''))
-        check(f'{tag} vc ribbon+noindex',pg.is_visible('.demo-ribbon') and pg.locator('meta[name=robots][content="noindex,nofollow"]').count()==1)
-        check(f'{tag} vc no horizontal scroll',pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         time.sleep(.5)
         print(tag,'hosts',hosts); print(tag,'console errs/warns',cons); print(tag,'failed',failed); print(tag,'non-GET',posts)
         check(f'{tag} 0 console errors',not cons,str(cons)); check(f'{tag} 0 failed requests',not failed,str(failed))
