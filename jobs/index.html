@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-pOwXaN4xJXgzg0KWFDbU6jblXBzvS1QEzAOlOaIn1pk='; style-src-attr 'unsafe-hashes' 'sha256-06xh3IsjOCA52El+FsrErjHz7wLcJQJudqnMz3AS1BM=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-vP8Ml3YZBtNrzjZ/lMcY9a7i2wUl3B34eg/XDrXiAJQ=' 'sha256-zc7xhsgV170rEuPoIssaeSOeF4YDmIe96rN7JCujVyc='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-pOwXaN4xJXgzg0KWFDbU6jblXBzvS1QEzAOlOaIn1pk='; style-src-attr 'unsafe-hashes' 'sha256-06xh3IsjOCA52El+FsrErjHz7wLcJQJudqnMz3AS1BM=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-vP8Ml3YZBtNrzjZ/lMcY9a7i2wUl3B34eg/XDrXiAJQ=' 'sha256-zc7xhsgV170rEuPoIssaeSOeF4YDmIe96rN7JCujVyc='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/assets/theme-init.js"></script>
+<script src="/assets/theme-toggle.js"></script>
 <meta name="robots" content="noindex">
 <title>Quiet Corner Job Board</title>
 <!-- TODO(noah): "territory already claimed" is built from DATA.metadata.sold_towns in the generated data below. Keep it equal to the "taken" territory towns in /data/offer.json (Killingly, Woodstock, Ashford). -->
@@ -156,7 +157,7 @@
 <link rel="stylesheet" href="/assets/brand-map.css">
 </head>
 <body>
-<header class="sp-header"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Survives Production</a><nav aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/offer/">Crew offer</a><a href="/jobs/" aria-current="page">Job board</a><a href="/towns/">Town data</a><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube ↗</a></nav><details><summary>Menu</summary><div><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/offer/">Crew offer</a><a href="/jobs/" aria-current="page">Job board</a><a href="/towns/">Town data</a><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube ↗</a></div></details><a class="talk" href="/#contact">Talk to Noah</a></header>
+<header class="sp-header"><a class="brand" href="/" aria-label="Survives Production home"><img src="/assets/logo.svg" alt="" width="30" height="30"><span class="brand-text">Survives Production</span></a><nav aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/offer/">Crew offer</a><a href="/jobs/" aria-current="page">Job board</a><a href="/towns/">Town data</a><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube ↗</a></nav><details><summary>Menu</summary><div><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/offer/">Crew offer</a><a href="/jobs/" aria-current="page">Job board</a><a href="/towns/">Town data</a><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube ↗</a></div></details><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Light mode</button><a class="talk" href="/#contact">Inquire</a></header>
 <div id="app-root">
   <header>
     <div>
