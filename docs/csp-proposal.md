@@ -5,7 +5,7 @@ Regenerate after ANY inline script/style edit: `python3 tools/csp_build.py` (`--
 Test: `NODE_PATH=$(npm root -g) node tests/csp.test.js` (headless Chromium, local server, external hosts faked).
 
 ## External hosts found (all pages)
-- fonts.googleapis.com (stylesheet), fonts.gstatic.com (font files) - allowed
+- fonts.googleapis.com (stylesheet), fonts.gstatic.com (font files) - allowed; /assets/fonts (self-hosted Inter) via font-src 'self'
 - static.cloudflareinsights.com (beacon script; it reports to cloudflareinsights.com) - allowed
 - youtube.com, x.com, github.com, neccbuilds.com, roctattoos.com: plain links only, nothing loaded
 - No iframes, no third-party images, no third-party fetch. Same-origin fetch of /data/*.json.
@@ -24,7 +24,7 @@ Hashes are in each page's meta tag (generated, not hand-copied).
 ## Policy shape
 default-src 'self'; script-src 'self' <sha256 per inline script> https://static.cloudflareinsights.com;
 style-src-elem 'self' https://fonts.googleapis.com <sha256 of <style>>; style-src-attr 'unsafe-hashes' <sha256 per style attr>;
-font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com;
+font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com;
 object-src 'none'; base-uri 'self'; form-action 'self'
 
 ## Code changes needed to pass

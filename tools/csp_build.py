@@ -26,7 +26,7 @@ def policy(html):
         "script-src 'self' " + "https://static.cloudflareinsights.com",
         "style-src-elem 'self' https://fonts.googleapis.com " + " ".join(styles),
         "style-src-attr 'unsafe-hashes' " + " ".join(attrs) if attrs else "style-src-attr 'none'",
-        "font-src https://fonts.gstatic.com",
+        "font-src 'self' https://fonts.gstatic.com",
         "img-src 'self' data:",
         "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
