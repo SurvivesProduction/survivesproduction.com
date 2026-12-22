@@ -75,3 +75,9 @@ body.light .sp-header.is-open:after{background:#0d1b2e66}
   .sp-header .theme-toggle{min-height:40px;margin:0 0 0 4px;padding:0 14px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.sp-header .bars,.sp-header .bars:before,.sp-header .bars:after{transition:none}}
+
+/* Theme-aware logo mark: logo.svg (dark disc, white SP) in dark mode, logo-light.svg (navy SP, dark-green ring) in light mode.
+   Header and footer carry both images; the favicon stays logo.svg. */
+img.mk-light{display:none!important}
+body.light img.mk-dark{display:none!important}
+body.light img.mk-light{display:block!important}

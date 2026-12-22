@@ -233,3 +233,7 @@ body.light .stage a:focus-visible,body.light .stage button:focus-visible{outline
 #fields input[aria-invalid="true"]{border-color:#ff8a8f}
 #fields .btn{border:0;cursor:pointer;font:inherit;font-weight:650;font-size:14px}
 body.light #fields textarea{background:#fff;color:#0d1b2e;border-color:#76889f}
+
+/* Finale: card, narration text and controls are stacked from the bottom edge up (heights measured in v3.js), so they never intersect. */
+.motion .stage.fin #narr{bottom:calc(var(--fin-ctl,86px) + 14px)}
+.motion .stage.fin #scene9 h2{bottom:calc(var(--fin-ctl,86px) + var(--fin-text,72px) + 30px);transform:translateX(-50%)}

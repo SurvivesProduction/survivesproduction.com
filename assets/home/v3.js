@@ -31,8 +31,22 @@
   const stepAt = t => { let k = 0; while (k < N && t >= AT[k]) k++; return Math.max(1, k); };
   const pops = [...document.querySelectorAll('#pops .pop')].map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to }));
   let lastStep = -1;
-  window.v3paint = function (t, show) {
+  // Finale layout: the "Survives Production" end card, the narration text and the control row are
+  // stacked from the bottom edge up, so they can never overlap. The controls and the text are
+  // measured (they wrap differently per width) and the card is placed above both. See v3.css, .stage.fin.
+  const stageEl = q('.stage'), ctlEl = q('.controls'), narrEl = q('#narr');
+  function reserveFinale() {
+    if (!stageEl.classList.contains('fin')) return;
+    const sb = stageEl.getBoundingClientRect(), cb = ctlEl.getBoundingClientRect();
+    stageEl.style.setProperty('--fin-ctl', Math.max(0, Math.ceil(sb.bottom - cb.top)) + 'px');
+    stageEl.style.setProperty('--fin-text', Math.ceil(narrEl.offsetHeight) + 'px');
+  }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(reserveFinale); ro.observe(narrEl); ro.observe(ctlEl); }
+  addEventListener('resize', reserveFinale);
+  window.v3paint = function (t, show, sceneIndex) {
     const step = stepAt(t);
+    stageEl.classList.toggle('fin', !!show && sceneIndex === 9);
+    reserveFinale();
     // The months-later interlude: Orbit takes the screen while the beam jumps to the repair shop.
     const inter = show ? Math.min(smooth(clamp01((t - 26.8) / 0.6)), smooth(clamp01((29.0 - t) / 0.6))) : 0;
     const fin = show ? smooth(clamp01((t - 35.6) / 1.5)) : 0;

@@ -17,7 +17,17 @@
   ];
   // What the voice says, where it differs from the text on screen (pronunciation).
   const SPOKEN = LINES.map(l => l.replace('Noah Mailloux', 'Noah My-you'));
-  const RATE = 0.72;              // autoplay film speed (1 = original 41 s)
+  const RATE = 0.72;              // slowest autoplay film speed (1 = original 41 s)
+  // No scene may take much longer than SCENE_CAP seconds on its own (voice off). A scene whose film
+  // length at RATE would run past its cap is played faster instead, so the long ones stop dragging.
+  // SCENE_CAP_AT overrides the cap for one scene: scene 4 ("Your crew gets the call") sat at 8.2 s
+  // between two 4 s neighbours, so it gets a tighter cap. The video files are untouched.
+  const SCENE_CAP = 6, SCENE_CAP_AT = { 4: 5 };
+  const rateFor = i => {
+    const film = (cuts[i + 1] || 41) - cuts[i], cap = SCENE_CAP_AT[i] || SCENE_CAP;
+    return Math.max(RATE, film / cap);
+  };
+  window.spSceneRate = rateFor;
   const MIN_HOLD = 3800;          // ms each scene stays on screen at least, when playing on its own
   const q = s => document.querySelector(s);
   const btn = q('#narr-btn'), sub = q('#narr');
@@ -44,7 +54,7 @@
   });
 
   // Slower autoplay: every time the film starts playing on its own, use the gentler speed.
-  vid.addEventListener('play', () => { vid.playbackRate = RATE; });
+  vid.addEventListener('play', () => { vid.playbackRate = rateFor(Math.max(0, scene(vid.currentTime))); });
 
   // Scene tracking for both scroll and autoplay.
   setInterval(() => {
@@ -54,6 +64,7 @@
     const t = vid.currentTime, i = scene(t);
     if (i !== cur) {
       cur = i; sceneStart = performance.now();
+      if (auto) vid.playbackRate = rateFor(i);
       sub.textContent = LINES[i];
       // Speak only once the visitor settles on a scene (fast scrolling won't chatter).
       setTimeout(() => { if (cur === i) say(i); }, auto ? 0 : 450);
