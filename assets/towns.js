@@ -95,7 +95,7 @@
     });
     /* Phones (<= 640px): the same data as a list, one row per town, so the labels stay readable. CSS shows one or the other. */
     var list = h("ol", { "class": "band-list" }, towns.map(function (t) {
-      var seg = t.bands.map(function (n, b) { return n ? h("span", { "class": "b" + b, style: "flex-grow:" + n, title: a.bands[b] + ": " + int(n) }) : null; }).filter(Boolean);
+      var seg = t.bands.map(function (n, b) { return n ? (function (sp) { sp.style.flexGrow = n; return sp; })(h("span", { "class": "b" + b, title: a.bands[b] + ": " + int(n) })) : null; }).filter(Boolean);
       return h("li", {}, [
         h("div", { "class": "bl-head" }, [h("span", { "class": "bl-name", text: t.town }),
           h("span", { "class": "bl-val" + (t.status === "taken" ? " taken-t" : ""), text: (t.status === "taken" ? "Taken" : int(t.strong_matches) + " strong") + " \u00b7 " + int(t.homes_scored) + " homes" })]),
