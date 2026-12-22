@@ -1,0 +1,1 @@
+location.replace("/jobs/" + location.search + location.hash);

@@ -1,0 +1,22 @@
+title = "survivesproduction.com gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Non-secret hits in this repo (SEC-182)"
+# Cloudflare Web Analytics beacon token: public by design, it ships in every
+# page's source (data-cf-beacon on static.cloudflareinsights.com/beacon.min.js).
+# Scoped to the one commit and the five pages that carry it, matched on the
+# beacon script line only, so a real key added elsewhere still gets flagged.
+condition = "AND"
+commits = ["b7c3f013303b028fafc6880b37b687e82186991e"]
+paths = [
+  '''^index\.html$''',
+  '''^towns/index\.html$''',
+  '''^privacy/index\.html$''',
+  '''^jobs/index\.html$''',
+  '''^offer/index\.html$''',
+]
+regexTarget = "line"
+regexes = ['''static\.cloudflareinsights\.com/beacon\.min\.js''']
