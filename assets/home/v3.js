@@ -118,3 +118,21 @@
     setTimeout(() => { if (scrollY < 5 && !auto && document.body.classList.contains('motion')) playBtn.click(); }, 2600);
   }
 })();
+
+// Inquiry form: opens a prefilled email to the studio address. No network call, nothing stored.
+(function () {
+  const form = document.getElementById('inquiry');
+  if (!form) return;
+  const clean = s => String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements, name = clean(f.name.value);
+    if (!name) { f.name.focus(); f.name.setAttribute('aria-invalid', 'true'); return; }
+    f.name.removeAttribute('aria-invalid');
+    const goal = form.querySelector('input[name="goal"]:checked');
+    const lines = ['Name: ' + name, 'Business: ' + clean(f.business.value), 'Phone: ' + clean(f.phone.value),
+      'Goal: ' + (goal ? goal.value : ''), '', clean(f.message.value)];
+    location.href = 'mailto:hello@survivesproduction.com?subject=' + encodeURIComponent('Inquiry from survivesproduction.com') +
+      '&body=' + encodeURIComponent(lines.join('\r\n'));
+  });
+})();

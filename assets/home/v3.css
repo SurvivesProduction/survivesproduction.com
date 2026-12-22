@@ -173,7 +173,7 @@ body:not(.motion) .controls>:not(#swap){display:none}
 @media(max-width:760px){.motion #narr{bottom:calc(17% - 3.2em)}.motion article h2{bottom:calc(17% + .3em)}}
 @media(max-width:760px){.motion #narr{bottom:11svh}.motion article h2{bottom:calc(11svh + 74px)}}
 @media(max-width:760px){
- .motion .controls{left:12px;right:12px;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+ .motion .controls{left:12px;right:12px;gap:10px 14px;flex-wrap:wrap;overflow:visible;padding:4px 2px}
  .motion .controls::-webkit-scrollbar{display:none}
  .motion .controls>*{flex:none}
  .pop em{position:static;display:block;margin-bottom:2px}
@@ -228,3 +228,8 @@ body.light .stage a:focus-visible,body.light .stage button:focus-visible{outline
 #links button span{transition:none}
 #links{padding-bottom:30vh}
 .motion.interlude #narr.on{opacity:0}
+/* Inquiry form */
+#fields textarea{display:block;width:100%;background:#101f33;border:1px solid #51657b;border-radius:8px;color:#fff;margin:6px 0 16px;padding:12px;font:inherit;resize:vertical}
+#fields input[aria-invalid="true"]{border-color:#ff8a8f}
+#fields .btn{border:0;cursor:pointer;font:inherit;font-weight:650;font-size:14px}
+body.light #fields textarea{background:#fff;color:#0d1b2e;border-color:#76889f}
