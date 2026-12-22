@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t=null;try{t=localStorage.getItem('sp-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<meta name="robots" content="noindex">
+<title>Quiet Corner Job Board</title>
+<!-- TODO(noah): "territory already claimed" is built from DATA.metadata.sold_towns in the generated data below. Keep it equal to the "taken" territory towns in /data/offer.json (Killingly, Woodstock, Ashford). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --panel: #ffffff;
+    --border: #e5e7eb;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --accent: #2f7d4f;
+    --accent-ink: #ffffff;
+    --chip-bg: #eef2ff;
+    --chip-active-bg: #2f7d4f;
+    --chip-active-ink: #ffffff;
+    --up: #16a34a;
+    --down: #dc2626;
+    --badge-bg: #fef3c7;
+    --badge-ink: #92400e;
+    --bar-track: #e5e7eb;
+    --bar-fill: #2f7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111827;
+      --panel: #1f2937;
+      --border: #374151;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #4ade80;
+      --accent-ink: #052e16;
+      --chip-bg: #374151;
+      --chip-active-bg: #4ade80;
+      --chip-active-ink: #052e16;
+      --up: #4ade80;
+      --down: #f87171;
+      --badge-bg: #4b3621;
+      --badge-ink: #fde68a;
+      --bar-track: #374151;
+      --bar-fill: #4ade80;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111827;
+    --panel: #1f2937;
+    --border: #374151;
+    --ink: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #4ade80;
+    --accent-ink: #052e16;
+    --chip-bg: #374151;
+    --chip-active-bg: #4ade80;
+    --chip-active-ink: #052e16;
+    --up: #4ade80;
+    --down: #f87171;
+    --badge-bg: #4b3621;
+    --badge-ink: #fde68a;
+    --bar-track: #374151;
+    --bar-fill: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #app-root { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  #app-root > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sp-top { display: block; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .panel h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #weight-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .control label { font-size: 13px; display: block; margin-bottom: 4px; }
+  .control input[type=range] { width: 100%; }
+  .note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  #preset-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .preset-btn, .chip, .expand-btn, #copy-settings, #theme-toggle {
+    border: 1px solid var(--border); background: var(--chip-bg); color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+  }
+  .preset-btn-active, .chip-active { background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: var(--chip-active-bg); }
+  #town-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  .filters-grid label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .filters-grid input[type=number] { width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--ink); }
+  .toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; font-size: 13px; }
+  .toggles label { display: flex; align-items: center; gap: 6px; }
+  #result-count { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+  #filter-summary { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  #tagline { font-size: 12px; color: var(--accent); font-style: italic; margin-top: 2px; }
+  #tagline:empty { display: none; }
+  #sample-banner { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 4px; }
+  #sample-banner:empty { display: none; }
+  details.panel { padding: 0; }
+  details.panel > summary { list-style: none; cursor: pointer; padding: 16px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  details.panel > summary::-webkit-details-marker { display: none; }
+  details.panel > summary::before { content: '▸ '; color: var(--muted); }
+  details.panel[open] > summary::before { content: '▾ '; }
+  details.panel > summary ~ * { padding-left: 16px; padding-right: 16px; }
+  details.panel > summary ~ *:last-child { padding-bottom: 16px; }
+  #results-list { list-style: none; margin: 0; padding: 0; }
+  .lead-row { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .lead-row-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lead-rank { font-weight: 700; min-width: 36px; }
+  .rank-up { color: var(--up); font-size: 12px; }
+  .rank-down { color: var(--down); font-size: 12px; }
+  .rank-same { color: var(--muted); font-size: 12px; }
+  .lead-town { font-weight: 600; }
+  .lead-built { color: var(--muted); font-size: 12px; }
+  .badge { font-size: 11px; background: var(--badge-bg); color: var(--badge-ink); padding: 2px 8px; border-radius: 999px; }
+  .lead-row-detail { margin-top: 8px; padding-left: 8px; }
+  .bd-head, .bd-row { max-width: 360px; }
+  .bd-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .bd-score { font-size: 18px; font-weight: 700; line-height: 1; color: var(--sp-green, var(--accent)); }
+  .bd-head-text { font-size: 12px; color: var(--muted); }
+  .bd-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; font-size: 12px; line-height: 16px; }
+  .bd-label { flex: 0 0 92px; color: var(--ink); }
+  .bd-slot { flex: 0 0 72px; }
+  .bd-track { height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
+  .bd-fill { height: 100%; background: var(--sp-green, var(--bar-fill)); }
+  .bd-points { flex: 1 1 auto; min-width: 0; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bd-note { color: var(--muted); }
+  .bd-constant .bd-label, .bd-constant .bd-same { color: var(--muted); }
+  .bd-same { flex: 1 1 auto; min-width: 0; font-style: italic; }
+  .link-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .verify-link { font-size: 12px; color: var(--accent); display: inline-block; }
+  .verify-link-none { color: var(--muted); font-style: italic; }
+  #copy-status { font-size: 12px; color: var(--accent); margin-left: 8px; }
+  .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  @media (max-width: 600px) {
+    .preset-btn, .chip, .expand-btn, #copy-settings, #top-n, .filters-grid input[type=number], details.panel > summary { min-height: 44px; }
+    .toggles label, .verify-link, .link-row a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
+  @media (max-width: 480px) {
+    #app-root { padding: 10px; }
+    .lead-row-main { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<header class="sp-top">
+  <div class="sp-wrap">
+    <a class="sp-mark" href="../" aria-label="Survives Production home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="#3FD48D" stroke-width="2"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#3FD48D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Survives Production</span>
+    </a>
+    <nav class="sp-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../jobs/" aria-current="page">Job board</a>
+      <a href="../towns/">Towns</a>
+      <a href="../offer/">Offer</a>
+      <a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube<span aria-hidden="true">&nbsp;&#8599;</span></a>
+      <button type="button" class="sp-theme" data-sp-theme aria-label="Switch between light and dark mode">Theme</button>
+    </nav>
+  </div>
+</header>
+<div id="app-root">
+  <header>
+    <div>
+      <h1>Quiet Corner Job Board</h1>
+      <div class="subtitle">A live example of an automation I run in production. It ranks Quiet Corner homes that are due for exterior work. Drag a slider or flip a filter and the list re-sorts right here in your browser.</div>
+      <div id="tagline"></div>
+      <div class="subtitle"><a href="../offer/" style="color:var(--accent);display:inline-flex;align-items:center;min-height:44px">What you get with this &rarr;</a></div>
+    </div>
+  </header>
+  <div class="panel">
+    <div class="toolbar">
+      <label for="top-n" style="font-size:13px;">Show top</label>
+      <select id="top-n">
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+      <button type="button" id="copy-settings">Copy settings</button>
+      <span id="copy-status"></span>
+    </div>
+    <div id="sample-banner"></div>
+    <div id="result-count"></div>
+    <div id="filter-summary"></div>
+    <ul id="results-list"></ul>
+  </div>
+  <details class="panel" id="weights-details">
+    <summary>Weights &amp; presets</summary>
+    <h2>Weights</h2>
+    <div id="weight-sliders"></div>
+    <h2 style="margin-top:16px;">Presets</h2>
+    <div id="preset-buttons"></div>
+  </details>
+  <details class="panel" id="filters-details">
+    <summary>Towns &amp; filters</summary>
+    <h2>Towns</h2>
+    <div id="town-chips"></div>
+    <div id="siding-material-section">
+      <h2 style="margin-top:16px;">Siding material</h2>
+      <div id="siding-chips"></div>
+    </div>
+    <div id="roof-cover-section">
+      <h2 style="margin-top:16px;">Roof cover</h2>
+      <div id="roof-chips"></div>
+    </div>
+    <h2 style="margin-top:16px;">Filters</h2>
+    <div class="filters-grid">
+      <div><label for="year-min">Year built, min</label><input type="number" id="year-min" placeholder="any"></div>
+      <div><label for="year-max">Year built, max</label><input type="number" id="year-max" placeholder="any"></div>
+      <div><label for="canopy-min">Tree canopy score (0-100), min</label><input type="number" id="canopy-min" placeholder="any"></div>
+      <div><label for="canopy-max">Tree canopy score (0-100), max</label><input type="number" id="canopy-max" placeholder="any"></div>
+      <div><label for="jobsize-min">Job size pct, min</label><input type="number" id="jobsize-min" placeholder="any"></div>
+      <div><label for="jobsize-max">Job size pct, max</label><input type="number" id="jobsize-max" placeholder="any"></div>
+    </div>
+    <label style="display:block;margin-top:10px;font-size:13px;">
+      <input type="checkbox" id="toggle-permit-history"> Has real permit history
+    </label>
+    <h2 style="margin-top:16px;">Toggles</h2>
+    <div class="toggles">
+      <label id="toggle-state-only-row"><input type="checkbox" id="toggle-state-only"> Show state-data-only rows</label>
+    </div>
+  </details>
+</div>
+<footer class="sp-foot">
+  <div class="sp-wrap">
+    <div>
+      <strong>Survives Production</strong>
+      <p data-compliance hidden></p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/SurvivesProduction" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://x.com/survivesprod" target="_blank" rel="noopener">X</a>
+      <a href="mailto:hello@survivesproduction.com">hello@survivesproduction.com</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="../../../../assets/site.js"></script>
+<script>
+var LEAD_BOARD_DATA = null; /* data omitted from the mock on purpose */
+</script>
+<script>
+'use strict';
+const COMPONENT_ORDER = ['property', 'canopy', 'storm', 'siding', 'jobSize', 'saleRecency'];
+function computeScore(components, weights, spendBonus) {
+  let weightedSum = 0;
+  let totalWeight = 0;
+  for (const key of COMPONENT_ORDER) {
+    const value = components[key];
+    if (value === null || value === undefined) continue;
+    const weight = weights[key] || 0;
+    weightedSum += weight * value;
+    totalWeight += weight;
+  }
+  let score = totalWeight > 0 ? weightedSum / totalWeight : 0;
+  // `score_property`'s spend bonus: a 0-1 `spend` component (recent window/
+  // door/deck/porch permits, see `willingness_to_spend_score`) adds at most
+  // `spendBonus` on top of the weighted average, capped at 1. Applies only
+  // when the config's `spend_bonus` is > 0; a row with no `spend` component
+  // (every teaser row, whose embedded score is computed without it) adds 0.
+  if (spendBonus > 0 && components.spend !== null && components.spend !== undefined) {
+    score = Math.min(1, score + spendBonus * components.spend);
+  }
+  return score;
+}
+function percentileRank(sortedValues, value) {
+  if (value === null || value === undefined) return null;
+  if (sortedValues.length === 0) return null;
+  if (sortedValues.length === 1) return 1.0;
+  let lo = 0;
+  let hi = sortedValues.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sortedValues[mid] <= value) lo = mid + 1;
+    else hi = mid;
+  }
+  // lo is now the count of values <= value.
+  return lo / sortedValues.length;
+}
+function computeJobSizeComponent(parcel, sortedSqft, sortedAssessedValue) {
+  if (parcel.living_area_sqft !== null && parcel.living_area_sqft !== undefined) {
+    const rank = percentileRank(sortedSqft, parcel.living_area_sqft);
+    if (rank !== null) return rank;
+  }
+  if (parcel.assessed_value !== null && parcel.assessed_value !== undefined) {
+    const rank = percentileRank(sortedAssessedValue, parcel.assessed_value);
+    if (rank !== null) return rank;
+  }
+  return 0.5;
+}
+function computeSaleRecencyComponent(parcel, sortedSaleYears) {
+  if (parcel.last_sale_year === null || parcel.last_sale_year === undefined) return 0.5;
+  const rank = percentileRank(sortedSaleYears, parcel.last_sale_year);
+  if (rank === null) return 0.5;
+  return 1 - rank;
+}
+function compareLeadsDesc(a, b) {
+  if (a.score !== b.score) return b.score - a.score;
+  const aSqft = a.living_area_sqft || 0;
+  const bSqft = b.living_area_sqft || 0;
+  if (aSqft !== bSqft) return bSqft - aSqft;
+  const aYear = a.year_built || 0;
+  const bYear = b.year_built || 0;
+  if (aYear !== bYear) return aYear - bYear; // oldest (smallest year_built) first
+  if (a.parcel_id === b.parcel_id) return 0;
+  return a.parcel_id < b.parcel_id ? 1 : -1; // descending (reverse=True) lexicographic
+}
+function constantComponentKeys(parcels, keys) {
+  const constant = new Set();
+  if (!parcels.length) return constant;
+  for (const key of keys) {
+    const first = parcels[0].components ? parcels[0].components[key] : undefined;
+    if (first === null || first === undefined) continue;
+    if (parcels.every((p) => p.components && p.components[key] === first)) constant.add(key);
+  }
+  return constant;
+}
+function scoreBreakdown(components, weights, constantKeys) {
+  const rows = [];
+  COMPONENT_ORDER.forEach((key, order) => {
+    const value = components[key];
+    if (value === null || value === undefined) return;
+    const weight = weights[key] || 0;
+    if (!(weight > 0)) return;
+    rows.push({
+      key,
+      value,
+      weight,
+      contribution: weight * value,
+      constant: Boolean(constantKeys && constantKeys.has(key)),
+      order,
+    });
+  });
+  rows.sort(compareBreakdownRows);
+  return rows;
+}
+// Non-constant rows first, then biggest contribution, then component order.
+function compareBreakdownRows(a, b) {
+  if (a.constant !== b.constant) return a.constant ? 1 : -1;
+  if (a.contribution !== b.contribution) return b.contribution - a.contribution;
+  return a.order - b.order;
+}
+function pointsBreakdown(components, weights, constantKeys, spendBonus) {
+  const rows = scoreBreakdown(components, weights, constantKeys);
+  const totalWeight = rows.reduce((sum, r) => sum + r.weight, 0);
+  if (!(totalWeight > 0)) return { score: 0, rows: [] };
+  rows.forEach((r) => {
+    r.possibleExact = (r.weight / totalWeight) * 100;
+    r.earnedExact = r.possibleExact * r.value;
+  });
+  const hasSpend = spendBonus > 0 && components.spend !== null && components.spend !== undefined;
+  if (hasSpend) {
+    rows.push({
+      key: 'spend',
+      value: components.spend,
+      weight: null,
+      contribution: spendBonus * components.spend,
+      constant: false,
+      order: COMPONENT_ORDER.length,
+      possibleExact: spendBonus * 100,
+      earnedExact: spendBonus * components.spend * 100,
+    });
+    rows.sort(compareBreakdownRows);
+  }
+  rows.forEach((r) => {
+    r.possible = Math.round(r.possibleExact);
+    r.earned = Math.min(Math.round(r.earnedExact), r.possible);
+  });
+  const score = Math.round(computeScore(components, weights, spendBonus) * 100);
+  const possibleTarget = 100 + (hasSpend ? Math.round(spendBonus * 100) : 0);
+  const byPossibleDesc = rows.slice().sort((a, b) => b.possibleExact - a.possibleExact || a.order - b.order);
+  let diff = possibleTarget - rows.reduce((sum, r) => sum + r.possible, 0);
+  for (const r of byPossibleDesc) {
+    if (diff === 0) break;
+    const step = diff > 0 ? diff : Math.max(diff, -r.possible);
+    r.possible += step;
+    diff -= step;
+  }
+  rows.forEach((r) => {
+    r.earned = Math.min(r.earned, r.possible);
+  });
+  diff = score - rows.reduce((sum, r) => sum + r.earned, 0);
+  for (const r of byPossibleDesc) {
+    if (diff === 0) break;
+    const step = diff > 0 ? Math.min(diff, r.possible - r.earned) : Math.max(diff, -r.earned);
+    r.earned += step;
+    diff -= step;
+  }
+  return { score, rows };
+}
+function rankLeads(parcels, weights, jobSizeComponents, saleRecencyComponents, spendBonus) {
+  const scored = parcels.map((parcel) => {
+    const components = {
+      property: parcel.components.property,
+      canopy: parcel.components.canopy,
+      storm: parcel.components.storm,
+      siding: parcel.components.siding,
+      jobSize: jobSizeComponents ? jobSizeComponents.get(parcel.lead_key) : undefined,
+      saleRecency: saleRecencyComponents ? saleRecencyComponents.get(parcel.lead_key) : undefined,
+      spend: parcel.components.spend,
+    };
+    const score = computeScore(components, weights, spendBonus);
+    return Object.assign({}, parcel, { score, _components: components });
+  });
+  scored.sort(compareLeadsDesc);
+  scored.forEach((lead, index) => {
+    lead.rank = index + 1;
+  });
+  return scored;
+}
+// `module` doesn't exist in a browser <script> tag -- guarded so this
+// file can be `require()`d by Node tests AND inlined verbatim into the
+// page by the build scripts, with the same functions landing as plain
+// globals either way (see this file's own module docstring).
+if (typeof module !== 'undefined') {
+  module.exports = {
+    COMPONENT_ORDER,
+    computeScore,
+    percentileRank,
+    computeJobSizeComponent,
+    computeSaleRecencyComponent,
+    compareLeadsDesc,
+    constantComponentKeys,
+    scoreBreakdown,
+    pointsBreakdown,
+    rankLeads,
+  };
+}
+</script>
+<script>
+'use strict';
+const UNKNOWN_MATERIAL = 'Unknown';
+function materialsOf(parcel) {
+  return parcel.siding_families && parcel.siding_families.length > 0 ? parcel.siding_families : [UNKNOWN_MATERIAL];
+}
+function roofCoverOf(parcel) {
+  return parcel.roof_family || UNKNOWN_MATERIAL;
+}
+function canopyFilterValue(parcel) {
+  if (parcel.pct_tree_canopy_nearby !== null && parcel.pct_tree_canopy_nearby !== undefined) {
+    return parcel.pct_tree_canopy_nearby;
+  }
+  if (parcel.components && parcel.components.canopy !== null && parcel.components.canopy !== undefined) {
+    return parcel.components.canopy * 100;
+  }
+  return null;
+}
+function isClaimedTerritory(parcel, soldTowns) {
+  const allowed = new Set(soldTowns.map((t) => t.toLowerCase()));
+  return allowed.has((parcel.town || '').toLowerCase());
+}
+function isStateOnly(parcel) {
+  return Boolean(parcel.flags.is_state_only);
+}
+function hasRealPermitHistory(parcel) {
+  return Boolean(parcel.flags.permit_data_available) && !parcel.flags.permit_history_short;
+}
+function inRange(value, min, max) {
+  if (value === null || value === undefined) return true; // unknown passes through, never silently excluded
+  if (min !== null && min !== undefined && value < min) return false;
+  if (max !== null && max !== undefined && value > max) return false;
+  return true;
+}
+function applyFilters(parcels, filterState, soldTowns, jobSizePercentiles) {
+  return parcels.filter((parcel) => {
+    if (filterState.towns && filterState.towns.size > 0 && !filterState.towns.has(parcel.town)) {
+      return false;
+    }
+    if (!inRange(parcel.year_built, filterState.yearBuiltMin, filterState.yearBuiltMax)) {
+      return false;
+    }
+    if (!inRange(canopyFilterValue(parcel), filterState.canopyMin, filterState.canopyMax)) {
+      return false;
+    }
+    if (filterState.jobSizePctMin !== null || filterState.jobSizePctMax !== null) {
+      const pct = jobSizePercentiles ? jobSizePercentiles.get(parcel.lead_key) : null;
+      const pct100 = pct === null || pct === undefined ? null : pct * 100;
+      if (!inRange(pct100, filterState.jobSizePctMin, filterState.jobSizePctMax)) {
+        return false;
+      }
+    }
+    if (filterState.sidingMaterials && filterState.sidingMaterials.size > 0) {
+      const materials = materialsOf(parcel);
+      if (!materials.some((m) => filterState.sidingMaterials.has(m))) {
+        return false;
+      }
+    }
+    if (filterState.roofCoverMaterials && filterState.roofCoverMaterials.size > 0) {
+      if (!filterState.roofCoverMaterials.has(roofCoverOf(parcel))) {
+        return false;
+      }
+    }
+    if (filterState.requireRealPermitHistory && !hasRealPermitHistory(parcel)) {
+      return false;
+    }
+    if (!filterState.showStateOnly && isStateOnly(parcel)) {
+      return false;
+    }
+    return true;
+  });
+}
+const DEFAULT_FILTER_STATE = {
+  towns: null,
+  yearBuiltMin: null,
+  yearBuiltMax: null,
+  canopyMin: null,
+  canopyMax: null,
+  jobSizePctMin: null,
+  jobSizePctMax: null,
+  sidingMaterials: null,
+  roofCoverMaterials: null,
+  requireRealPermitHistory: false,
+  showStateOnly: false,
+};
+if (typeof module !== 'undefined') {
+  module.exports = {
+    isClaimedTerritory,
+    isStateOnly,
+    hasRealPermitHistory,
+    materialsOf,
+    roofCoverOf,
+    canopyFilterValue,
+    UNKNOWN_MATERIAL,
+    inRange,
+    applyFilters,
+    DEFAULT_FILTER_STATE,
+  };
+}
+</script>
+<script>
+'use strict';
+const PRESETS = {
+  default_weights: {
+    label: 'Default weights',
+    description: "Current config weights -- property age comes first, siding close behind, canopy and storm supporting. This is what's actually driving today's Sheet/digest picks.",
+    weights: {
+      property: 0.5,
+      canopy: 0.15,
+      storm: 0.05,
+      siding: 0.3,
+      jobSize: 0,
+    },
+  },
+  // **Siding-focused: property_weight dropped to 0, 2026-10-30
+  // follow-up.** The original version (property=0.30, siding=0.50)
+  // measured 19-20/20 overlap with Default weights against the real
+  // population -- not a bug in the weights, a structural fact about the
+  // two curves: `_durable_material_age_score` saturates to 1.0 for an
+  // old-enough durable-sided house, same ceiling `property_age_score`
+  // itself approaches for the exact same house -- so ANY property_weight
+  // > 0 keeps pinning the identical ancient-durable-sided properties at
+  // the top regardless of how heavily siding is weighted alongside it
+  // (confirmed directly: even siding_weight=1.0/property_weight=0.0
+  // alone still returns a 100%-durable-material top 20, not a single
+  // vinyl house -- vinyl's own curve caps at 0.60
+  // (`DEFAULT_SIDING_VINYL_MODERATE_HIGH_SCORE`), strictly below
+  // durable's 1.0 ceiling, so no linear reweighting of the real
+  // `score_property` components can ever surface a vinyl-sided house
+  // over a durable-sided one. A "Vinyl-era" preset, as literally
+  // proposed, is not buildable without a material filter under this
+  // project's current scoring formula.)
+  //
+  // Fix: drop `property` to 0 entirely (removes the ceiling-tie problem
+  // at its root) and add canopy (0.15, a second REAL differentiator
+  // independent of age) and job size (0.10, tiebreaks among otherwise-
+  // tied maxed-siding properties by square footage) so the ranking
+  // actually moves. Measured against the real population: 7/20 overlap
+  // with Default weights (target was <=14/20), 11/20 with Bigger Jobs
+  // (a different cut, not a near-duplicate of it) -- siding stays the
+  // single heaviest weight (0.70), preserving the preset's original
+  // intent ("lead with siding condition"), just without the age anchor
+  // that was silently overriding it.
+  siding_focused: {
+    label: 'Siding-focused',
+    description: 'Siding is the dominant signal (0.70); property age is deliberately ZERO (it was silently pinning the same ancient-durable-sided houses at the top as the default weights -- durable siding\'s own curve saturates at the same ceiling property age does). Canopy (0.15) and job size (0.10) differentiate among otherwise-tied maxed-siding properties instead.',
+    weights: {
+      property: 0,
+      canopy: 0.15,
+      storm: 0.05,
+      siding: 0.7,
+      jobSize: 0.1,
+    },
+  },
+  bigger_jobs: {
+    label: 'Bigger jobs',
+    description: 'Job size (from living sqft, falling back to assessed value) becomes meaningful at 0.35 -- the single heaviest signal -- but property age stays a close second at 0.30 rather than being crowded out, since an old house with overdue siding is still the core pitch; siding/canopy/storm all step down to make room.',
+    weights: {
+      property: 0.3,
+      canopy: 0.1,
+      storm: 0.05,
+      siding: 0.2,
+      jobSize: 0.35,
+    },
+  },
+};
+if (typeof module !== 'undefined') {
+  module.exports = { PRESETS };
+}
+</script>
+<script>
+'use strict';
+// Every filter-state field that is a `Set` in memory (vs. a plain array
+// once serialized through JSON, which has no `Set` type) -- named
+// explicitly rather than type-sniffed, so `decodeState` knows exactly
+// which array fields to rehydrate back into `Set`s. Keep in sync with
+// `filters.js`'s `DEFAULT_FILTER_STATE` whenever a new Set-valued filter
+// is added (`sidingMaterials`/`roofCoverMaterials` added 2026-10-29
+// alongside those two filters).
+const SET_FIELDS = ['towns', 'sidingMaterials', 'roofCoverMaterials'];
+function toSerializable(state) {
+  const serializable = Object.assign({}, state);
+  for (const field of SET_FIELDS) {
+    serializable[field] = state[field] ? Array.from(state[field]).sort() : null;
+  }
+  return serializable;
+}
+function encodeState(state) {
+  const json = JSON.stringify(toSerializable(state));
+  return base64UrlEncode(json);
+}
+function decodeState(hash) {
+  try {
+    const json = base64UrlDecode(hash);
+    const parsed = JSON.parse(json);
+    for (const field of SET_FIELDS) {
+      if (parsed[field]) {
+        parsed[field] = new Set(parsed[field]);
+      }
+    }
+    return parsed;
+  } catch (err) {
+    return null;
+  }
+}
+function base64UrlEncode(str) {
+  const base64 =
+    typeof Buffer !== 'undefined'
+      ? Buffer.from(str, 'utf-8').toString('base64')
+      : btoa(unescape(encodeURIComponent(str)));
+  return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function base64UrlDecode(encoded) {
+  let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) base64 += '=';
+  return typeof Buffer !== 'undefined'
+    ? Buffer.from(base64, 'base64').toString('utf-8')
+    : decodeURIComponent(escape(atob(base64)));
+}
+function settingsToClipboardJson(state) {
+  return JSON.stringify(toSerializable(state), null, 2);
+}
+if (typeof module !== 'undefined') {
+  module.exports = { encodeState, decodeState, settingsToClipboardJson };
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  const DATA = window.LEAD_BOARD_DATA;
+  const PARCELS = DATA.parcels;
+  const SOLD_TOWNS = DATA.metadata.sold_towns || [];
+  // The Python scorer's `spend_bonus` config value (0 / absent = off).
+  // Factors identical on every loaded parcel (storm history is county-wide) -- decided from the data.
+  const CONSTANT_COMPONENTS = constantComponentKeys(PARCELS, ['storm']);
+  const SPEND_BONUS = Number((DATA.metadata.weights || {}).spend_bonus) || 0;
+  const ALL_TOWNS = Array.from(new Set(PARCELS.map((p) => p.town))).sort();
+  // Set only by `build_lead_board.py`'s `--teaser` build (2026-10-30
+  // visibility/polish follow-up) -- real/share never set this, so every
+  // branch below is a no-op for them (identical to today's behavior).
+  const IS_TEASER = Boolean(DATA.metadata && DATA.metadata.is_teaser);
+  // 'Unknown' is included automatically whenever any parcel lacks the
+  // field -- materialsOf/roofCoverOf (filters.js) both bucket missing
+  // data there, so it's always a real, selectable option rather than a
+  // silently-dropped filter value.
+  const ALL_SIDING_MATERIALS = Array.from(new Set(PARCELS.flatMap((p) => materialsOf(p)))).sort();
+  const ALL_ROOF_MATERIALS = Array.from(new Set(PARCELS.map((p) => roofCoverOf(p)))).sort();
+  const HAS_STATE_ONLY_DATA = PARCELS.some((p) => p.flags.is_state_only);
+  // ---- percentile tables, computed ONCE over the full population ----
+  const sortedSqft = PARCELS.map((p) => p.living_area_sqft).filter((v) => v !== null && v !== undefined).sort((a, b) => a - b);
+  const sortedAssessedValue = PARCELS.map((p) => p.assessed_value).filter((v) => v !== null && v !== undefined).sort((a, b) => a - b);
+  // A teaser row carries jobSize PRECOMPUTED server-side
+  // (scripts/build_lead_board.py's `build_teaser_data`, percentile rank
+  // against the share population) instead of the raw living_area_sqft/
+  // assessed_value/last_sale_year this function would otherwise need --
+  // those raw fields are stripped entirely from teaser rows specifically
+  // so no viewer can read them back out. Use the precomputed value
+  // whenever a row already has one; only fall back to computing it from
+  // raw fields (every other build) when it doesn't.
+  const jobSizeByLeadKey = new Map();
+  const saleRecencyByLeadKey = new Map();
+  for (const p of PARCELS) {
+    const precomputedJobSize = p.components && p.components.jobSize;
+    jobSizeByLeadKey.set(
+      p.lead_key,
+      precomputedJobSize !== null && precomputedJobSize !== undefined
+        ? precomputedJobSize
+        : computeJobSizeComponent(p, sortedSqft, sortedAssessedValue)
+    );
+  }
+  const DEFAULT_WEIGHTS = PRESETS.default_weights.weights;
+  // ---- live state ----
+  let state = Object.assign({}, DEFAULT_FILTER_STATE, {
+    weights: Object.assign({}, DEFAULT_WEIGHTS),
+    activePreset: 'default_weights',
+    topN: 20,
+  });
+  const fromHash = window.location.hash ? decodeState(window.location.hash.slice(1)) : null;
+  if (fromHash) {
+    state = Object.assign({}, state, fromHash);
+  }
+  // ---- DOM refs ----
+  const el = (id) => document.getElementById(id);
+  const root = el('app-root');
+  function fmtPct(x) {
+    return `${Math.round(x * 100)}%`;
+  }
+  function renderTownChips() {
+    const container = el('town-chips');
+    container.innerHTML = '';
+    ALL_TOWNS.forEach((town) => {
+      const claimed = isClaimedTerritory({ town }, SOLD_TOWNS);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (state.towns && state.towns.has(town) ? ' chip-active' : '');
+      chip.textContent = town + (claimed ? ' · claimed' : '');
+      chip.addEventListener('click', () => {
+        const towns = state.towns ? new Set(state.towns) : new Set();
+        if (towns.has(town)) towns.delete(town);
+        else towns.add(town);
+        state.towns = towns.size > 0 ? towns : null;
+        renderAll();
+      });
+      container.appendChild(chip);
+    });
+  }
+  const FAMILY_LABELS = {
+    vinyl: 'Vinyl',
+    durable_original: 'Durable (wood/brick/etc)',
+    fiber_cement: 'Fiber cement',
+    replacement_lead: 'Composition board (replacement lead)',
+    other: 'Other',
+    asphalt: 'Asphalt',
+    metal: 'Metal',
+    slate: 'Slate',
+    wood: 'Wood',
+    rubber_rolled: 'Rubber/Rolled',
+    tar_gravel: 'Tar & Gravel',
+    concrete: 'Concrete',
+    Unknown: 'Unknown',
+  };
+  function computeFacetCounts(options, bucketFn, excludeStateKey) {
+    const baseState = Object.assign({}, state, { [excludeStateKey]: null });
+    const matching = applyFilters(PARCELS, baseState, SOLD_TOWNS, jobSizeByLeadKey);
+    const counts = new Map(options.map((o) => [o, 0]));
+    matching.forEach((p) => {
+      bucketFn(p).forEach((bucket) => {
+        if (counts.has(bucket)) counts.set(bucket, counts.get(bucket) + 1);
+      });
+    });
+    return counts;
+  }
+  function renderMaterialChips(containerId, options, stateKey, bucketFn) {
+    const container = el(containerId);
+    container.innerHTML = '';
+    const counts = computeFacetCounts(options, bucketFn, stateKey);
+    options
+      .filter((option) => counts.get(option) > 0)
+      .forEach((option) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip' + (state[stateKey] && state[stateKey].has(option) ? ' chip-active' : '');
+        chip.textContent = `${FAMILY_LABELS[option] || option} (${counts.get(option)})`;
+        chip.addEventListener('click', () => {
+          const selected = state[stateKey] ? new Set(state[stateKey]) : new Set();
+          if (selected.has(option)) selected.delete(option);
+          else selected.add(option);
+          state[stateKey] = selected.size > 0 ? selected : null;
+          renderAll();
+        });
+        container.appendChild(chip);
+      });
+  }
+  function slider(id, label, key, min, max, step, disabled, note) {
+    return `
+      <div class="control">
+        <label for="${id}">${label}: <span id="${id}-val">${state.weights[key].toFixed(2)}</span></label>
+        <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${state.weights[key]}" ${disabled ? 'disabled' : ''}>
+        ${note ? `<div class="note">${note}</div>` : ''}
+      </div>`;
+  }
+  function renderControls() {
+    el('weight-sliders').innerHTML = [
+      slider('w-property', 'Property age', 'property', 0, 1, 0.01, false),
+      slider('w-canopy', 'Tree canopy', 'canopy', 0, 1, 0.01, false),
+      slider('w-siding', 'Siding', 'siding', 0, 1, 0.01, false),
+      slider('w-storm', 'Storm history', 'storm', 0, 1, 0.01, true, 'County-wide constant, no differentiation yet.'),
+      slider('w-jobsize', 'Job size', 'jobSize', 0, 1, 0.01, false),
+    ].join('');
+    ['property', 'canopy', 'siding', 'jobsize', 'salerecency'].forEach((idKey, i) => {
+      const key = ['property', 'canopy', 'siding', 'jobSize', 'saleRecency'][i];
+      const input = el(`w-${idKey}`);
+      if (!input) return;
+      input.addEventListener('input', () => {
+        state.weights[key] = parseFloat(input.value);
+        state.activePreset = null;
+        el(`w-${idKey}-val`).textContent = state.weights[key].toFixed(2);
+        renderResults();
+        syncHash();
+      });
+    });
+    el('preset-buttons').innerHTML = Object.keys(PRESETS)
+      .map((key) => `<button type="button" class="preset-btn${state.activePreset === key ? ' preset-btn-active' : ''}" data-preset="${key}" title="${PRESETS[key].description}">${PRESETS[key].label}</button>`)
+      .join('');
+    Array.from(el('preset-buttons').querySelectorAll('button')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        state.weights = Object.assign({}, PRESETS[key].weights);
+        state.activePreset = key;
+        renderAll();
+      });
+    });
+    refreshChips();
+    el('toggle-state-only').checked = state.showStateOnly;
+    el('toggle-permit-history').checked = state.requireRealPermitHistory;
+    // The toggle hides itself when the embedded dataset carries no
+    // state-only rows at all (the --share build, see build_lead_board.py)
+    // -- flipping it would do nothing, so don't offer it.
+    el('toggle-state-only-row').style.display = HAS_STATE_ONLY_DATA ? '' : 'none';
+    el('top-n').value = String(state.topN);
+  }
+  // Siding/roof chip COUNTS depend on every other active filter/toggle
+  // (see computeFacetCounts) -- any handler that changes a filter/toggle
+  // other than the chips themselves must refresh the chip groups too, or
+  // their counts go stale. Deliberately NOT a full `renderControls()`
+  // rebuild here: that would also re-create the filter <input> elements,
+  // dropping focus/cursor position while a viewer is still typing in a
+  // range field -- this only touches the chip containers.
+  function refreshChips() {
+    renderTownChips();
+    renderMaterialChips('siding-chips', ALL_SIDING_MATERIALS, 'sidingMaterials', materialsOf);
+    renderMaterialChips('roof-chips', ALL_ROOF_MATERIALS, 'roofCoverMaterials', (p) => [roofCoverOf(p)]);
+  }
+  function bindStaticControls() {
+    el('toggle-state-only').addEventListener('change', (e) => { state.showStateOnly = e.target.checked; refreshChips(); renderResults(); syncHash(); });
+    el('toggle-permit-history').addEventListener('change', (e) => { state.requireRealPermitHistory = e.target.checked; refreshChips(); renderResults(); syncHash(); });
+    el('top-n').addEventListener('change', (e) => { state.topN = parseInt(e.target.value, 10); renderResults(); syncHash(); });
+    ['year-min', 'year-max', 'canopy-min', 'canopy-max', 'jobsize-min', 'jobsize-max'].forEach((id) => {
+      el(id).addEventListener('input', () => {
+        const v = el(id).value;
+        const num = v === '' ? null : parseFloat(v);
+        if (id === 'year-min') state.yearBuiltMin = num;
+        if (id === 'year-max') state.yearBuiltMax = num;
+        if (id === 'canopy-min') state.canopyMin = num;
+        if (id === 'canopy-max') state.canopyMax = num;
+        if (id === 'jobsize-min') state.jobSizePctMin = num;
+        if (id === 'jobsize-max') state.jobSizePctMax = num;
+        refreshChips();
+        renderResults();
+        syncHash();
+      });
+    });
+    el('copy-settings').addEventListener('click', () => {
+      const json = settingsToClipboardJson(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json);
+      }
+      const status = el('copy-status');
+      status.textContent = 'Copied!';
+      setTimeout(() => { status.textContent = ''; }, 1500);
+    });
+  }
+  function leadRowHtml(lead, defaultRankByLeadKey) {
+    // Both ranks are positions WITHIN THE SAME FILTERED SET (see
+    // renderResults) -- a lead's arrow answers "did the current weights
+    // move this lead up/down among what's visible right now," never "...
+    // among the whole 24,578-parcel population," which would be
+    // meaningless once a viewer has narrowed to one town or one material.
+    const defaultRank = defaultRankByLeadKey.get(lead.lead_key);
+    const delta = defaultRank - lead.rank; // positive = moved up
+    let arrow = '<span class="rank-same">—</span>';
+    if (delta > 0) arrow = `<span class="rank-up">▲ ${delta}</span>`;
+    else if (delta < 0) arrow = `<span class="rank-down">▼ ${Math.abs(delta)}</span>`;
+    // A teaser row's year_built is already the DECADE (e.g. 1700, not
+    // 1732) -- build_lead_board.py's build_teaser_data coarsens it for
+    // re-identification reasons (see that module's own docstring); show
+    // it as "1700s" rather than the bare, misleadingly-precise-looking
+    // "1700" a plain exact year would otherwise print as.
+    const yearLabel = lead.year_built
+      ? (DATA.metadata && DATA.metadata.year_built_granularity === 'decade' ? `${lead.year_built}s` : lead.year_built)
+      : '—';
+    const stateOnlyBadge = lead.flags.is_state_only
+      ? '<span class="badge badge-state-only">state data only, not verified</span>'
+      : '';
+    // Optional row badges (empty in this build): see filters.js.
+    let extraBadge = '';
+    const recordLink = lead.source_url
+      ? `<a href="${lead.source_url}" target="_blank" rel="noopener" class="verify-link">View record card</a>`
+      : '<span class="verify-link verify-link-none">Address + record card unlock when we work together.</span>';
+    // No placeholder when there's no usable address (see export_lead_
+    // board_data.py's own `_map_url` docstring) -- omitted cleanly,
+    // same "neither link, not a broken one" rule a missing source_url
+    // does NOT get (that one still shows an explicit "No record link").
+    const mapLink = lead.map_url
+      ? `<a href="${lead.map_url}" target="_blank" rel="noopener" class="verify-link">See it on the map</a>`
+      : '';
+    const components = lead._components || {};
+    const COMPONENT_LABELS = {
+      property: 'Property age',
+      canopy: 'Tree canopy',
+      siding: 'Siding',
+      storm: 'Storm history',
+      jobSize: 'Job size',
+    };
+    // One row per factor that carries weight, biggest contribution first, in whole points for THIS home:
+    // "earned / possible", where possible is the factor's share of the weights x 100 and earned is that times
+    // the factor's value. The rows add up to the overall score in the header (see `pointsBreakdown`). The
+    // track's LENGTH is the points possible (the biggest bar-carrying row gets the full track) and the fill
+    // inside it is the points earned. No raw values: property age adds the decade, which the row header
+    // already prints.
+    const { score: overall, rows: breakdown } = pointsBreakdown(components, state.weights, CONSTANT_COMPONENTS, SPEND_BONUS);
+    const maxBarPoints = Math.max(...breakdown.filter((r) => !r.constant).map((r) => r.possible), 0);
+    const decadeLabel = lead.year_built ? `${Math.floor(lead.year_built / 10) * 10}s` : null;
+    const bars = breakdown
+      .map((r) => {
+        const label = `<span class="bd-label">${COMPONENT_LABELS[r.key]}</span>`;
+        const points = `${r.earned} / ${r.possible}`;
+        if (r.constant) {
+          return `<div class="bd-row bd-constant">${label}<span class="bd-same">${points} · same across the county</span></div>`;
+        }
+        const note = r.key === 'property' && decadeLabel ? ` <span class="bd-note">· ${decadeLabel}</span>` : '';
+        const trackWidth = maxBarPoints > 0 ? fmtPct(r.possible / maxBarPoints) : '0%';
+        const fillWidth = r.possible > 0 ? fmtPct(r.earned / r.possible) : '0%';
+        return `<div class="bd-row">${label}<div class="bd-slot"><div class="bd-track" style="width:${trackWidth}"><div class="bd-fill" style="width:${fillWidth}"></div></div></div><span class="bd-points">${points}${note}</span></div>`;
+      })
+      .join('');
+    const scoreHead = `<div class="bd-head"><span class="bd-score">${overall}</span><span class="bd-head-text">overall score</span></div>`;
+    return `
+      <li class="lead-row" data-lead-key="${lead.lead_key}" data-rank="${lead.rank}">
+        <div class="lead-row-main">
+          <span class="lead-rank">#${lead.rank}</span>
+          <span class="lead-arrow">${arrow}</span>
+          <span class="lead-town">${lead.town}</span>
+          <span class="lead-built">built ${yearLabel}</span>
+          ${stateOnlyBadge}
+          ${extraBadge}
+          <button type="button" class="expand-btn" data-key="${lead.lead_key}">details</button>
+        </div>
+        <div class="lead-row-detail" id="detail-${cssSafe(lead.lead_key)}" hidden>
+          ${scoreHead}
+          ${bars}
+          <div class="link-row">${recordLink}${mapLink}</div>
+        </div>
+      </li>`;
+  }
+  function cssSafe(key) {
+    return key.replace(/[^a-zA-Z0-9_-]/g, '_');
+  }
+  function summarizeFilters(state) {
+    const parts = [];
+    if (IS_TEASER) {
+      if (SOLD_TOWNS.length) {
+        parts.push(`${SOLD_TOWNS.slice().sort().join(', ')}: territory already claimed.`);
+      }
+    } else {
+      if (state.showStateOnly) parts.push('showing state-data-only rows');
+    }
+    if (state.towns && state.towns.size) parts.push(`Towns: ${Array.from(state.towns).sort().join(', ')}`);
+    if (state.sidingMaterials && state.sidingMaterials.size) {
+      parts.push(`Siding: ${Array.from(state.sidingMaterials).map((f) => FAMILY_LABELS[f] || f).join(', ')}`);
+    }
+    if (state.roofCoverMaterials && state.roofCoverMaterials.size) {
+      parts.push(`Roof: ${Array.from(state.roofCoverMaterials).map((f) => FAMILY_LABELS[f] || f).join(', ')}`);
+    }
+    if (state.requireRealPermitHistory) parts.push('real permit history only');
+    if (state.yearBuiltMin != null || state.yearBuiltMax != null) {
+      parts.push(`Built ${state.yearBuiltMin ?? 'any'}–${state.yearBuiltMax ?? 'any'}`);
+    }
+    if (state.canopyMin != null || state.canopyMax != null) {
+      parts.push(`Canopy ${state.canopyMin ?? 'any'}–${state.canopyMax ?? 'any'}%`);
+    }
+    if (state.jobSizePctMin != null || state.jobSizePctMax != null) {
+      parts.push(`Job size pct ${state.jobSizePctMin ?? 'any'}–${state.jobSizePctMax ?? 'any'}`);
+    }
+    return parts.length ? parts.join(' · ') : 'No filters active';
+  }
+  function renderResults() {
+    // Filter FIRST, then rank the filtered subset twice -- once at the
+    // current weights (drives both display order and the #1..#N shown
+    // on each row), once at Default weights (the arrow's baseline) --
+    // both over the SAME filtered population, so #7 really means
+    // "7th among what's visible," and the arrow means "moved within
+    // this same visible set," not a leftover global DB rank.
+    const filtered = applyFilters(PARCELS, state, SOLD_TOWNS, jobSizeByLeadKey);
+    const currentRanked = rankLeads(filtered, state.weights, jobSizeByLeadKey, saleRecencyByLeadKey, SPEND_BONUS);
+    const defaultRankedSameFilters = rankLeads(filtered, DEFAULT_WEIGHTS, jobSizeByLeadKey, saleRecencyByLeadKey, SPEND_BONUS);
+    const defaultRankByLeadKey = new Map(defaultRankedSameFilters.map((lead) => [lead.lead_key, lead.rank]));
+    el('result-count').textContent = `${filtered.length} homes match current filters`;
+    el('filter-summary').textContent = summarizeFilters(state);
+    const top = currentRanked.slice(0, state.topN);
+    el('results-list').innerHTML = top.map((lead) => leadRowHtml(lead, defaultRankByLeadKey)).join('');
+    Array.from(el('results-list').querySelectorAll('.expand-btn')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const detail = el('detail-' + cssSafe(btn.getAttribute('data-key')));
+        detail.hidden = !detail.hidden;
+      });
+    });
+  }
+  function syncHash() {
+    window.location.hash = encodeState(state);
+  }
+  function renderAll() {
+    renderControls();
+    renderResults();
+    syncHash();
+  }
+  // Set the Weights/Filters panels' initial open/closed state ONCE, from
+  // the viewport width at load (same 480px breakpoint the CSS mobile
+  // layout already uses) -- open on desktop, closed on phone so the
+  // results list is the first thing a crew sees on a small screen.
+  // Deliberately not re-evaluated on resize or on every render: that
+  // would fight a viewer's own manual expand/collapse click.
+  function initPanelOpenState() {
+    const isDesktop = window.innerWidth > 480;
+    el('weights-details').open = isDesktop;
+    el('filters-details').open = isDesktop;
+  }
+  function renderTagline() {
+    el('tagline').textContent = (DATA.metadata && DATA.metadata.tagline) || '';
+  }
+  // Static, set once -- `sample_size`/`population_size` describe the
+  // WHOLE embedded dataset (e.g. teaser builds: top 250 of the share
+  // population), not something that changes as a viewer filters within
+  // it. `#result-count` (re-rendered on every filter/weight change)
+  // still shows the live "N leads match current filters" count among
+  // whatever sample is loaded.
+  function renderSampleBanner() {
+    const meta = DATA.metadata || {};
+    el('sample-banner').textContent =
+      meta.sample_size && meta.population_size
+        ? `Showing a sample of ${meta.sample_size} of ${meta.population_size} homes`
+        : '';
+  }
+  // Hide an entire filter section (not just its individual chips) when
+  // there's nothing real to filter on -- a teaser build strips siding_
+  // families/roof_family entirely, so materialsOf/roofCoverOf fall back
+  // to the single 'Unknown' bucket for every row; a lone "Unknown (250)"
+  // chip that can't narrow anything is worse than no filter at all.
+  function hideEmptyMaterialSections() {
+    if (ALL_SIDING_MATERIALS.length <= 1) el('siding-material-section').style.display = 'none';
+    if (ALL_ROOF_MATERIALS.length <= 1) el('roof-cover-section').style.display = 'none';
+  }
+  initPanelOpenState();
+  renderTagline();
+  renderSampleBanner();
+  hideEmptyMaterialSections();
+  bindStaticControls();
+  renderAll();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0c2cd917393f4cdaa7b506c4ef9d6d92"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
