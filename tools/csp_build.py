@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "leads.html", "jobs/index.html", "offer/index.html",
-         "privacy/index.html", "towns/index.html"]
+         "privacy/index.html", "towns/index.html", "404.html"]
 META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?')
 REF_RE = re.compile(r'<meta name="referrer"[^>]*>\n?')
 REFERRER = "strict-origin-when-cross-origin"
