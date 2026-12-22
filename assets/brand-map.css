@@ -1,0 +1,21 @@
+/* Maps the existing pages onto the v3 brand tokens (brand.css stays exactly as supplied).
+   Loaded last on every page. Dark only: gold primary buttons, green positive, red warning, navy background.
+   No inline styles are involved: the pages' own inline <style> blocks are left as they are and overridden here. */
+html[data-theme="light"],html[data-theme="dark"]{
+  color-scheme:dark;
+  /* shared site tokens (site.css, offer.css, towns.css) */
+  --sp-bg:#0a1424;--sp-raised:#0f1d31;--sp-line:#2a364c;--sp-ink:#f7f8fb;--sp-dim:#c0cee0;--sp-red:#ff5a5f;--sp-green:#3ddc84;--sp-on-red:#0a1424;
+  --bg:#0a1424;--raised:#0f1d31;--line:#2a364c;--ink:#f7f8fb;--dim:#c0cee0;--red:#ff5a5f;--green:#3ddc84;--on-red:#0a1424;--on-green:#06241a;
+  /* Job board tokens (its inline <style>) */
+  --panel:#0f1d31;--border:#2a364c;--muted:#c0cee0;--accent:#ffbc78;--accent-ink:#0a1424;
+  --chip-bg:#16263c;--chip-active-bg:#ffbc78;--chip-active-ink:#0a1424;
+  --up:#3ddc84;--down:#ff5a5f;--badge-bg:#3a2a14;--badge-ink:#ffbc78;--bar-track:#2a364c;--bar-fill:#3ddc84;
+}
+body{background:#0a1424;color:#f7f8fb}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#0a1424}
+.sp-header .talk{color:#0a1424}
+.sp-header summary{color:#f7f8fb}
+.sp-footer .brand,.sp-footer nav a{color:#f7f8fb}
+.sp-footer nav a{text-decoration:none;color:#d6e2ef}
+.sp-compliance{margin:0;padding:0 clamp(20px,6vw,128px) 20px;font-size:13px;color:#8da2b8}
+.sp-compliance[hidden]{display:none}
