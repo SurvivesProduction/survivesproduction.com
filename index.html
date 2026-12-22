@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-KA5Mc2avkK6/+CjapmP6WsLA8EbX3ngfHbrzOTNq50w='; style-src-attr 'unsafe-hashes' 'sha256-q3nqK4VzeI/SowYCYQ/tCfo056B/JMutuSpzbJbHczk='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var t=null;try{t=localStorage.getItem('sp-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
-<title>Survives Production</title>
-<meta name="description" content="Complete solutions for small businesses, specializing in lead generation. Job-finding tools, websites and booking for contractors, trades and local shops, proven on real jobs.">
+<script src="/assets/theme-init.js"></script>
+<title>Survives Production | Websites and lead generation for small businesses</title>
+<meta name="description" content="Complete solutions for small businesses, specializing in lead generation: websites, hosting, targeted mail and ongoing support.">
 <meta name="theme-color" content="#0E1A2B">
 <link rel="canonical" href="https://survivesproduction.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230E1A2B'/%3E%3Cpath d='M7.5 13.5l3.5 3.5 7.5-8' fill='none' stroke='%233FD48D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://survivesproduction.com/">
-<meta property="og:title" content="Survives Production">
-<meta property="og:description" content="Complete solutions for small businesses, specializing in lead generation. Job-finding tools, websites and booking for contractors, trades and local shops, proven on real jobs.">
+<meta property="og:title" content="Survives Production | Websites and lead generation for small businesses">
+<meta property="og:description" content="Complete solutions for small businesses, specializing in lead generation: websites, hosting, targeted mail and ongoing support.">
 <meta property="og:image" content="https://survivesproduction.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -417,22 +419,7 @@ h3 {
   </div>
 </footer>
 <script src="/assets/site.js"></script>
-<script>
-/* Trial claim comes from /data/offer.json so home and the offer page can't disagree. */
-SP.offer().then(function (d) {
-  var t = d.trialLog;
-  if (t.estimatesDone === null || t.estimatesDone === undefined) return;
-  var n = t.estimatesDone;
-  var how = t.channel ? " (" + t.channel.charAt(0).toLowerCase() + t.channel.slice(1) + ")" : "";
-  var txt = n + " estimate" + (n === 1 ? "" : "s") + " done" + how + ". ";
-  var link = function () { var a = document.createElement("a"); a.href = "/offer/#trial"; a.textContent = "See the trial log"; return a; };
-  var msg = document.getElementById("log-msg"); msg.textContent = txt; msg.appendChild(link());
-  document.getElementById("log-tag").className = "tag live"; document.getElementById("log-tag").textContent = "LIVE";
-  document.getElementById("log-win").className = "win";
-  if (n > 0) document.getElementById("log-stamp").hidden = false;
-  var r = document.getElementById("trial-result"); r.textContent = txt; r.appendChild(link());
-}).catch(function () {});
-</script>
+<script src="/assets/index-offer-claim.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0c2cd917393f4cdaa7b506c4ef9d6d92"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
