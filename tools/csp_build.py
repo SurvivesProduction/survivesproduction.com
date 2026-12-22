@@ -5,7 +5,7 @@ import base64, hashlib, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "leads.html", "jobs/index.html", "offer/index.html",
+PAGES = ["index.html", "calm.html", "leads.html", "jobs/index.html", "offer/index.html",
          "privacy/index.html", "towns/index.html"]
 META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?')
 REF_RE = re.compile(r'<meta name="referrer"[^>]*>\n?')
@@ -27,6 +27,7 @@ def policy(html):
         "style-src-elem 'self' https://fonts.googleapis.com " + " ".join(styles),
         "style-src-attr 'unsafe-hashes' " + " ".join(attrs) if attrs else "style-src-attr 'none'",
         "font-src 'self' https://fonts.gstatic.com",
+        "media-src 'self'",
         "img-src 'self' data:",
         "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
@@ -40,7 +41,10 @@ def render(html):
     tag = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % policy(body)
     tag += '<meta name="referrer" content="%s">\n' % REFERRER
     # directly after <meta charset>, before any inline script
-    return re.sub(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + tag, body, count=1)
+    out, n = re.subn(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + tag, body, count=1)
+    if n != 1:   # never skip a page silently: a page without the policy must fail the build and --check
+        sys.exit('csp_build: no <meta charset="utf-8"> line followed by a newline; cannot place the policy')
+    return out
 
 def main():
     check = "--check" in sys.argv

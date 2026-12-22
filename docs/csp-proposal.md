@@ -24,7 +24,7 @@ Hashes are in each page's meta tag (generated, not hand-copied).
 ## Policy shape
 default-src 'self'; script-src 'self' <sha256 per inline script> https://static.cloudflareinsights.com;
 style-src-elem 'self' https://fonts.googleapis.com <sha256 of <style>>; style-src-attr 'unsafe-hashes' <sha256 per style attr>;
-font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com;
+font-src 'self' https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com;
 object-src 'none'; base-uri 'self'; form-action 'self'
 
 ## Code changes needed to pass
