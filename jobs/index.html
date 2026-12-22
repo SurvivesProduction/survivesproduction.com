@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4nLJTlOVXn+c8m8/qNPO1a/8i0EsQ6+/O27EYAOQhhU=' 'sha256-78x5JWLT9KHxo0+EnaVY2ubTPI3aIqC22Jwm+fbGS+Y=' 'sha256-9LjYRrSQcylEbZB5SQdAjH/CEGkDhz5KMK1T9P74+bs=' 'sha256-G+Y5KTuPoXbH4thDtbShMGe7xjvMQaBiMCkhbnGJdCE=' 'sha256-ao4EkMmw5wW+w3VxGYGnE+YnH439DtKmd09AkDDpOIw=' 'sha256-d0lZkg1Z+8a6ESKMHIpm1y/YlVTkV1lfE9SorwtxAuE=' 'sha256-z+CzgU7j5gGwleKah6So5K5MmO9oiWigjD0nT2PN534=' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-pOwXaN4xJXgzg0KWFDbU6jblXBzvS1QEzAOlOaIn1pk='; style-src-attr 'unsafe-hashes' 'sha256-06xh3IsjOCA52El+FsrErjHz7wLcJQJudqnMz3AS1BM=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-vP8Ml3YZBtNrzjZ/lMcY9a7i2wUl3B34eg/XDrXiAJQ=' 'sha256-zc7xhsgV170rEuPoIssaeSOeF4YDmIe96rN7JCujVyc='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var t=null;try{t=localStorage.getItem('sp-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
 <meta name="robots" content="noindex">
@@ -939,7 +940,7 @@ if (typeof module !== 'undefined') {
         const note = r.key === 'property' && decadeLabel ? ` <span class="bd-note">· ${decadeLabel}</span>` : '';
         const trackWidth = maxBarPoints > 0 ? fmtPct(r.possible / maxBarPoints) : '0%';
         const fillWidth = r.possible > 0 ? fmtPct(r.earned / r.possible) : '0%';
-        return `<div class="bd-row">${label}<div class="bd-slot"><div class="bd-track" style="width:${trackWidth}"><div class="bd-fill" style="width:${fillWidth}"></div></div></div><span class="bd-points">${points}${note}</span></div>`;
+        return `<div class="bd-row">${label}<div class="bd-slot"><div class="bd-track" data-w="${trackWidth}"><div class="bd-fill" data-w="${fillWidth}"></div></div></div><span class="bd-points">${points}${note}</span></div>`;
       })
       .join('');
     const scoreHead = `<div class="bd-head"><span class="bd-score">${overall}</span><span class="bd-head-text">overall score</span></div>`;
@@ -1007,6 +1008,8 @@ if (typeof module !== 'undefined') {
     el('filter-summary').textContent = summarizeFilters(state);
     const top = currentRanked.slice(0, state.topN);
     el('results-list').innerHTML = top.map((lead) => leadRowHtml(lead, defaultRankByLeadKey)).join('');
+    // CSP: set bar widths through the CSSOM (inline style attributes with data-driven values cannot be hashed).
+    el('results-list').querySelectorAll('[data-w]').forEach((n) => { n.style.width = n.dataset.w; });
     Array.from(el('results-list').querySelectorAll('.expand-btn')).forEach((btn) => {
       btn.addEventListener('click', () => {
         const detail = el('detail-' + cssSafe(btn.getAttribute('data-key')));
