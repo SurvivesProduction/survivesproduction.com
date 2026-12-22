@@ -13,32 +13,29 @@ html[data-theme="light"],html[data-theme="dark"]{
 }
 body{background:#0a1424;color:#f7f8fb}
 .btn.primary{background:var(--gold);border-color:var(--gold);color:#0a1424}
-.sp-header .talk{color:#0a1424}
-.sp-header summary{color:#f7f8fb}
 .sp-footer .brand,.sp-footer nav a{color:#f7f8fb}
 .sp-footer nav a{text-decoration:none;color:#d6e2ef}
 .sp-compliance{margin:0;padding:0 clamp(20px,6vw,128px) 20px;font-size:13px;color:#8da2b8}
 .sp-compliance[hidden]{display:none}
 
+/* leads.html is a redirect stub: its one line of text sits under the shared header with the page gutter. */
+.sp-redirect{margin:0;padding:24px var(--nav-pad,24px)}
+
 /* ---- Light palette (toggle in the header; assets/theme-toggle.js adds body.light and remembers it in localStorage "sp-theme") ----
-   background #f5f7fb, text #0d1b2e, links #1a6aa0, gold buttons stay. Tokens are set on body so they beat the html-level dark pin. */
+   A real light theme built from the brand colours, not an inversion: off-white #f5f8fc page, white cards, navy #0d1b2e text,
+   darkened accents so text and UI pass WCAG AA (green #0b7a46, amber text #8a5000, link blue #16609a, red #c62830).
+   Gold stays the fill colour of primary buttons (#f2a541 with navy text, 8:1). Tokens are set on body so they beat the html-level dark pin. */
 body.light{
-  color-scheme:light;background:#f5f7fb;color:#0d1b2e;
-  --sp-bg:#f5f7fb;--sp-raised:#ffffff;--sp-line:#d3dbe6;--sp-ink:#0d1b2e;--sp-dim:#4f6079;--sp-red:#d8353c;--sp-green:#11804f;--sp-on-red:#ffffff;
-  --bg:#f5f7fb;--raised:#ffffff;--line:#d3dbe6;--ink:#0d1b2e;--dim:#4f6079;--red:#d8353c;--green:#11804f;--on-red:#ffffff;--on-green:#ffffff;
-  --panel:#ffffff;--border:#d3dbe6;--muted:#4f6079;--accent:#8a5000;--accent-ink:#0a1424;
-  --chip-bg:#e8eef6;--chip-active-bg:#ffbc78;--chip-active-ink:#0a1424;
-  --up:#11804f;--down:#d8353c;--badge-bg:#fef3c7;--badge-ink:#92400e;--bar-track:#e5e7eb;--bar-fill:#11804f;
+  color-scheme:light;background:#f5f8fc;color:#0d1b2e;
+  --sp-bg:#f5f8fc;--sp-raised:#ffffff;--sp-line:#d3dbe6;--sp-ink:#0d1b2e;--sp-dim:#475a73;--sp-red:#c62830;--sp-green:#0b7a46;--sp-on-red:#ffffff;
+  --bg:#f5f8fc;--raised:#ffffff;--line:#d3dbe6;--ink:#0d1b2e;--dim:#475a73;--red:#c62830;--green:#0b7a46;--on-red:#ffffff;--on-green:#ffffff;
+  --gold:#f2a541;
+  --panel:#ffffff;--border:#d3dbe6;--muted:#475a73;--accent:#8a5000;--accent-ink:#0a1424;
+  --chip-bg:#e8eef6;--chip-active-bg:#f2a541;--chip-active-ink:#0a1424;
+  --up:#0b7a46;--down:#c62830;--badge-bg:#fdeccb;--badge-ink:#7a4a00;--bar-track:#dfe6ef;--bar-fill:#0b7a46;
 }
-body.light a{color:#1a6aa0}
-body.light .btn.primary{background:var(--gold);border-color:var(--gold);color:#0a1424}
-body.light .sp-header{background:linear-gradient(#fffffff5,#f5f7fbe6);border-bottom:1px solid #d3dbe6}
-body.light .sp-header .brand{color:#0d1b2e}
-body.light .sp-header nav a{color:#1c3149}
-body.light .sp-header nav a[aria-current=page]{color:#8a5000}
-body.light .sp-header .talk{background:var(--gold);color:#0a1424}
-body.light .sp-header summary,body.light .sp-header .theme-toggle{color:#0d1b2e;border-color:#9fb3c8}
-body.light .sp-header details div{background:#ffffff;border-color:#d3dbe6}
-body.light .sp-header details a{color:#0d1b2e}
+body.light a{color:#16609a}
+body.light .btn.primary{background:#f2a541;border-color:#f2a541;color:#0a1424}
 body.light .sp-footer .brand,body.light .sp-footer nav a{color:#1c3149}
-body.light .sp-footer .credit,body.light .sp-compliance{color:#4f6079}
+body.light .sp-footer .credit,body.light .sp-compliance{color:#475a73}
+body.light #sec-terr li.taken{opacity:1}

@@ -3,18 +3,6 @@
 :root{--ink:#0a1424;--panel:#0f1d31;--line:#2a364c;--text:#f7f8fb;--muted:#c0cee0;--gold:#ffbc78;--blue:#a3e5fc;--green:#3ddc84;--red:#ff5a5f}
 body{background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif}
 a{color:var(--blue)}
-.sp-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:14px clamp(20px,6vw,128px);background:linear-gradient(#081222f5,#081222e6)}
-.sp-header .brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;letter-spacing:-.04em;color:#fff;text-decoration:none;font-size:clamp(16px,1.4vw,22px)}
-.sp-header .brand img{width:30px;height:30px}
-.sp-header nav{display:flex;gap:clamp(14px,1.8vw,28px);font-size:14px;font-weight:560}
-.sp-header nav a{color:#d6e2ef;text-decoration:none}
-.sp-header nav a[aria-current=page]{color:var(--gold)}
-.sp-header .talk{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:40px;background:var(--gold);color:var(--ink);font-weight:650;font-size:14px;text-decoration:none}
-.sp-header details{display:none;position:relative}
-.sp-header summary{list-style:none;cursor:pointer;border:1px solid #476280;border-radius:40px;min-height:40px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600}
-.sp-header details div{position:absolute;right:0;top:48px;display:grid;gap:4px;background:#0c1a2df7;border:1px solid #2c4058;border-radius:14px;padding:10px;min-width:190px}
-.sp-header details a{padding:10px 12px;color:#fff;text-decoration:none}
-@media(max-width:1000px){.sp-header nav{display:none}.sp-header details{display:block}}
 .sp-footer{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:28px clamp(20px,6vw,128px);border-top:1px solid var(--line);font-size:14px}
 .sp-footer .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;text-decoration:none}
 .sp-footer .brand img{width:24px;height:24px}
@@ -25,8 +13,4 @@ a{color:var(--blue)}
 /* Self-hosted Inter (variable, weights 100-900; SIL OFL, licence in /assets/fonts/OFL.txt). */
 @font-face{font-family:Inter;src:url(/assets/fonts/Inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* Header fixes: the Inquire button never wraps; under 480px only the logo shows (the link keeps its aria-label). */
-.sp-header .talk{white-space:nowrap}
-.sp-header .theme-toggle{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #476280;border-radius:40px;background:transparent;color:#f7f8fb;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
-@media(max-width:479.98px){.sp-header .brand-text{display:none}.sp-header{gap:12px}.sp-header .theme-toggle{padding:0 12px;font-size:13px}}
 /* The pages' own stylesheet sets Archivo on body after this file loads, so the header and footer take Inter explicitly. */
-.sp-header,.sp-footer{font-family:Inter,system-ui,sans-serif}
