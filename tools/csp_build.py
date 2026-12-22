@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "leads.html", "jobs/index.html", "offer/index.html",
          "privacy/index.html", "towns/index.html"]
 META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?')
+REF_RE = re.compile(r'<meta name="referrer"[^>]*>\n?')
+REFERRER = "strict-origin-when-cross-origin"
 SCRIPT_RE = re.compile(r'<script(?P<a>[^>]*)>(?P<b>.*?)</script>', re.S)
 STYLE_RE = re.compile(r'<style(?P<a>[^>]*)>(?P<b>.*?)</style>', re.S)
 ATTR_RE = re.compile(r'\sstyle="([^"]*)"')
@@ -16,12 +18,12 @@ def h(s):
     return "'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
 
 def policy(html):
-    scripts = sorted({h(m["b"]) for m in SCRIPT_RE.finditer(html) if "src=" not in m["a"] and m["b"].strip()})
+    # No inline JavaScript is allowed (tests/headers enforces it), so script-src carries no hashes.
     styles = sorted({h(m["b"]) for m in STYLE_RE.finditer(html)})
     attrs = sorted({h(m.group(1)) for m in ATTR_RE.finditer(html)})
     p = [
         "default-src 'self'",
-        "script-src 'self' " + " ".join(scripts + ["https://static.cloudflareinsights.com"]),
+        "script-src 'self' " + "https://static.cloudflareinsights.com",
         "style-src-elem 'self' https://fonts.googleapis.com " + " ".join(styles),
         "style-src-attr 'unsafe-hashes' " + " ".join(attrs) if attrs else "style-src-attr 'none'",
         "font-src https://fonts.gstatic.com",
@@ -34,8 +36,9 @@ def policy(html):
     return "; ".join(x.strip() for x in p)
 
 def render(html):
-    body = META_RE.sub("", html)
+    body = REF_RE.sub("", META_RE.sub("", html))
     tag = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % policy(body)
+    tag += '<meta name="referrer" content="%s">\n' % REFERRER
     # directly after <meta charset>, before any inline script
     return re.sub(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + tag, body, count=1)
 
