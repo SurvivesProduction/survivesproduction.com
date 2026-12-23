@@ -1,0 +1,80 @@
+{
+ "_comment": "Ceilings per page, from tools/perf_budget.py update. Lower is better; going over fails check.",
+ "pages": {
+  "index.html": {
+   "blocking_css": 2,
+   "blocking_js": 0,
+   "css_bytes": 3548,
+   "data_bytes": 3953,
+   "external_hosts": 2,
+   "gzip_bytes": 102111,
+   "html_bytes": 23709,
+   "image_bytes": 90980,
+   "images_without_lazy": 3,
+   "images_without_size": 0,
+   "requests": 9,
+   "script_bytes": 2326,
+   "total_bytes": 124516
+  },
+  "jobs/index.html": {
+   "blocking_css": 2,
+   "blocking_js": 0,
+   "css_bytes": 3548,
+   "data_bytes": 3953,
+   "external_hosts": 2,
+   "gzip_bytes": 22994,
+   "html_bytes": 112225,
+   "image_bytes": 0,
+   "images_without_lazy": 0,
+   "images_without_size": 0,
+   "requests": 6,
+   "script_bytes": 2326,
+   "total_bytes": 122052
+  },
+  "offer/index.html": {
+   "blocking_css": 4,
+   "blocking_js": 0,
+   "css_bytes": 20366,
+   "data_bytes": 20669,
+   "external_hosts": 2,
+   "gzip_bytes": 26817,
+   "html_bytes": 13728,
+   "image_bytes": 0,
+   "images_without_lazy": 0,
+   "images_without_size": 0,
+   "requests": 12,
+   "script_bytes": 31405,
+   "total_bytes": 86168
+  },
+  "privacy/index.html": {
+   "blocking_css": 3,
+   "blocking_js": 0,
+   "css_bytes": 13793,
+   "data_bytes": 3953,
+   "external_hosts": 2,
+   "gzip_bytes": 8844,
+   "html_bytes": 5796,
+   "image_bytes": 0,
+   "images_without_lazy": 0,
+   "images_without_size": 0,
+   "requests": 7,
+   "script_bytes": 2326,
+   "total_bytes": 25868
+  },
+  "towns/index.html": {
+   "blocking_css": 4,
+   "blocking_js": 0,
+   "css_bytes": 20366,
+   "data_bytes": 20669,
+   "external_hosts": 2,
+   "gzip_bytes": 22836,
+   "html_bytes": 8425,
+   "image_bytes": 0,
+   "images_without_lazy": 0,
+   "images_without_size": 0,
+   "requests": 12,
+   "script_bytes": 22044,
+   "total_bytes": 71504
+  }
+ }
+}
