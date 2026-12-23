@@ -24,7 +24,8 @@ def header(cur):
     return (
         '<header class="sp-header" id="sp-header">'
         '<a class="brand" href="/#start" aria-label="Survives Production home">'
-        '<img src="/assets/logo.svg" alt="" width="32" height="32">'
+        '<img class="mk-dark" src="/assets/logo.svg" alt="" width="32" height="32">'
+        '<img class="mk-light" src="/assets/logo-light.svg" alt="" width="32" height="32">'
         '<span class="brand-text">Survives<br class="m"> Production</span></a>'
         '<nav class="sp-nav" id="sp-nav" aria-label="Main">'
         + link("/#services", "Services", cur) + link("/#how", "How it works", cur) + link("/#work", "Work", cur)
