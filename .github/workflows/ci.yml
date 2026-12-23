@@ -1,0 +1,113 @@
+# Site CI. Runs on pull_request only (never pull_request_target). No secrets.
+# Required check for branch protection: "site-ci-ok" (see docs/ci.md).
+# Lint of this file: scripts/ci_lint.py (run by the "workflow-lint" job).
+name: site-ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---- Static checks: no browser needed ----
+  static-checks:
+    name: static-checks (no browser)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4 # TODO pin
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5 # TODO pin
+        with:
+          python-version: "3.12"
+      - name: Header and CSP hygiene (all pages)
+        run: python3 tests/headers/check_headers.py
+      - name: Header check negative control
+        run: python3 tests/headers/check_headers.py --selftest
+      - name: CSP meta tags are current
+        run: python3 tools/csp_build.py --check
+      - name: Header build is current (only once tools/build_header.py exists)
+        run: |
+          if [ -f tools/build_header.py ]; then python3 tools/build_header.py --check
+          else echo "::notice::tools/build_header.py not in this tree yet; step skipped"; fi
+      - name: Header markup unit test (only once tests/nav/test_header_markup.py exists)
+        run: |
+          if [ -f tests/nav/test_header_markup.py ]; then python3 -m unittest tests/nav/test_header_markup.py
+          else echo "::notice::tests/nav/test_header_markup.py not in this tree yet; step skipped"; fi
+      - name: Python unit tests under tests/ (non-browser)
+        run: python3 -m unittest discover -s tests -p "test_*.py"
+      - uses: actions/setup-node@v4 # TODO pin
+        with:
+          node-version: "22"
+      - name: Node syntax check (no browser)
+        run: |
+          for f in tests/*.js; do node --check "$f"; done
+
+  # ---- Lint this workflow ----
+  workflow-lint:
+    name: workflow-lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4 # TODO pin
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5 # TODO pin
+        with:
+          python-version: "3.12"
+      - name: Lint workflow files
+        run: python3 scripts/ci_lint.py .github/workflows/ci.yml
+
+  # ---- BROWSER TESTS (Playwright + Chromium). Unverified on ubuntu-latest. ----
+  browser-tests:
+    name: browser-tests (Playwright, chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_VERSION: "1.49.1"
+    steps:
+      - uses: actions/checkout@v4 # TODO pin
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4 # TODO pin
+        with:
+          node-version: "22"
+      - name: Install playwright (not saved to the repo)
+        run: npm install --no-save --no-package-lock "playwright@${PLAYWRIGHT_VERSION}"
+      - name: Cache chromium
+        id: pw-cache
+        uses: actions/cache@v4 # TODO pin
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Install chromium and system libraries
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install system libraries only (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: CSP test against every page
+        run: node tests/csp.test.js
+
+  # ---- Single required check ----
+  site-ci-ok:
+    name: site-ci-ok
+    if: ${{ always() }}
+    needs: [static-checks, workflow-lint, browser-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: All jobs must have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then echo "a required job did not succeed"; exit 1; fi
+          done
