@@ -2,13 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-pOwXaN4xJXgzg0KWFDbU6jblXBzvS1QEzAOlOaIn1pk='; style-src-attr 'unsafe-hashes' 'sha256-06xh3IsjOCA52El+FsrErjHz7wLcJQJudqnMz3AS1BM=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-vP8Ml3YZBtNrzjZ/lMcY9a7i2wUl3B34eg/XDrXiAJQ=' 'sha256-zc7xhsgV170rEuPoIssaeSOeF4YDmIe96rN7JCujVyc='; font-src 'self' https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src-elem 'self' https://fonts.googleapis.com 'sha256-ym90OfkuENOdfDx99LHZ/vw2CCuSzJyPZGmcd8vs968='; style-src-attr 'unsafe-hashes' 'sha256-06xh3IsjOCA52El+FsrErjHz7wLcJQJudqnMz3AS1BM=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-vP8Ml3YZBtNrzjZ/lMcY9a7i2wUl3B34eg/XDrXiAJQ=' 'sha256-zc7xhsgV170rEuPoIssaeSOeF4YDmIe96rN7JCujVyc='; font-src 'self' https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/assets/theme-init.js"></script>
 <script src="/assets/theme-toggle.js"></script>
 <meta name="robots" content="noindex">
-<title>Quiet Corner Job Board</title>
+<title>Quiet Corner Job Board | Survives Production</title>
+<meta name="description" content="Quiet Corner homes that are due for exterior work, ranked live in your browser. Drag a slider, flip a filter, and the list re-sorts. Built by Survives Production.">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="canonical" href="https://survivesproduction.com/jobs/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://survivesproduction.com/jobs/">
+<meta property="og:title" content="Quiet Corner Job Board | Survives Production">
+<meta property="og:description" content="Quiet Corner homes that are due for exterior work, ranked live in your browser. Drag a slider, flip a filter, and the list re-sorts.">
+<meta property="og:image" content="https://survivesproduction.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Survives Production: websites and lead generation for small businesses">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://survivesproduction.com/assets/og.png">
+<meta name="twitter:site" content="@survivesprod">
 <!-- TODO(noah): "territory already claimed" is built from DATA.metadata.sold_towns in the generated data below. Keep it equal to the "taken" territory towns in /data/offer.json (Killingly, Woodstock, Ashford). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +94,7 @@
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
   #app-root { max-width: 1100px; margin: 0 auto; padding: 16px; }
-  #app-root > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  #app-root > .app-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .sp-top { display: block; }
   .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
@@ -162,15 +176,15 @@
 <!-- sp-header:start -->
 <header class="sp-header" id="sp-header"><a class="brand" href="/#start" aria-label="Survives Production home"><img class="mk-dark" src="/assets/logo.svg" alt="" width="32" height="32"><img class="mk-light" src="/assets/logo-light.svg" alt="" width="32" height="32"><span class="brand-text">Survives<br class="m"> Production</span></a><nav class="sp-nav" id="sp-nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><div class="grp" role="group" aria-label="For crews"><span class="grp-label" aria-hidden="true">For crews</span><a href="/offer/">Crew offer</a><a href="/jobs/" aria-current="page">Job board</a><a href="/towns/">Town data</a></div><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube ↗</a><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Light mode</button><a class="talk talk-panel" href="/#contact">Inquire</a></nav><a class="talk talk-bar" id="skip" href="/#contact">Inquire</a><button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sp-nav"><span class="bars" aria-hidden="true"></span></button></header>
 <!-- sp-header:end -->
-<div id="app-root">
-  <header>
+<main id="app-root">
+  <div class="app-head">
     <div>
       <h1>Quiet Corner Job Board</h1>
       <div class="subtitle">Quiet Corner homes that are due for exterior work · built by Survives Production &middot; drag a slider, flip a filter &mdash; the ranking re-sorts live, right here in the browser.</div>
       <div id="tagline"></div>
       <div class="subtitle"><a href="/offer/" style="color:var(--accent);display:inline-flex;align-items:center;min-height:44px">What you get with this &rarr;</a></div>
     </div>
-  </header>
+  </div>
   <div class="panel">
     <div class="toolbar">
       <label for="top-n" style="font-size:13px;">Show top</label>
@@ -223,7 +237,7 @@
       <label id="toggle-state-only-row"><input type="checkbox" id="toggle-state-only"> Show state-data-only rows</label>
     </div>
   </details>
-</div>
+</main>
 <footer class="sp-footer"><a class="brand" href="/"><img class="mk-dark" src="/assets/logo.svg" alt="" width="24" height="24"><img class="mk-light" src="/assets/logo-light.svg" alt="" width="24" height="24">Survives Production</a><nav aria-label="Elsewhere"><a href="https://www.youtube.com/@survivesproduction" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/noah-mailloux-b5b3b81b3/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/SurvivesProduction" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/survivesprod" target="_blank" rel="noopener">X</a><a href="/privacy/">Privacy</a></nav><p class="credit">Website built &amp; managed by Survives Production · © 2026</p></footer>
 <p class="sp-compliance" data-compliance hidden></p>
 <script src="/assets/site.js"></script>
