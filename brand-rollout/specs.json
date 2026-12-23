@@ -1,0 +1,13 @@
+{
+  "_note": "Sizes are from memory of each platform's help page; none could be fetched (help hosts are not on this VM's network allowlist). Every entry is 'unverified, check first'.",
+  "assets": [
+    {"file":"youtube-banner.png","platform":"YouTube","kind":"banner","w":2048,"h":1152,"maxBytes":6291456,"safe":{"w":1235,"h":338},"source":"support.google.com/youtube (Channel art / banner size) - unverified, check first"},
+    {"file":"youtube-avatar.png","platform":"YouTube","kind":"avatar","w":800,"h":800,"maxBytes":4194304,"circle":true,"source":"support.google.com/youtube (Channel icon, 800x800) - unverified, check first"},
+    {"file":"x-header.png","platform":"X","kind":"header","w":1500,"h":500,"maxBytes":5242880,"avatarOverlap":{"x":0,"y":280,"w":420,"h":220},"source":"help.x.com (How to change your profile photo / header, 1500x500) - unverified, check first"},
+    {"file":"x-avatar.png","platform":"X","kind":"avatar","w":400,"h":400,"maxBytes":2097152,"circle":true,"source":"help.x.com (profile photo, 400x400) - unverified, check first"},
+    {"file":"linkedin-banner.png","platform":"LinkedIn","kind":"banner","w":1128,"h":191,"maxBytes":8388608,"source":"linkedin.com/help (Company Page cover image 1128x191) - unverified, check first"},
+    {"file":"linkedin-logo.png","platform":"LinkedIn","kind":"logo","w":300,"h":300,"maxBytes":3145728,"source":"linkedin.com/help (Company Page logo 300x300) - unverified, check first"},
+    {"file":"facebook-cover.png","platform":"Facebook","kind":"cover","w":1640,"h":624,"maxBytes":10485760,"source":"facebook.com/help (Page cover photo shows 820x312 on desktop; 2x upload) - unverified, check first"},
+    {"file":"facebook-profile.png","platform":"Facebook","kind":"profile","w":720,"h":720,"maxBytes":10485760,"circle":true,"source":"facebook.com/help (Page profile picture, shows 170x170 desktop; 720 upload) - unverified, check first"}
+  ]
+}

@@ -1,0 +1,118 @@
+{
+ "youtube-banner.png": {
+  "overflow": false,
+  "boxes": {
+   "name": [
+    681.53,
+    474.88,
+    1578.72,
+    600.88
+   ],
+   "tag": [
+    681.53,
+    614.47,
+    1639.02,
+    667.47
+   ]
+  },
+  "fs": 104.45652173913044,
+  "stage": [
+   409.97,
+   466.33,
+   1639.02,
+   685.67
+  ]
+ },
+ "youtube-avatar.png": {
+  "overflow": false,
+  "boxes": {},
+  "fs": null
+ },
+ "x-header.png": {
+  "overflow": false,
+  "boxes": {
+   "name": [
+    681.06,
+    58.08,
+    1410.73,
+    160.08
+   ],
+   "tag": [
+    681.06,
+    171.09,
+    1459.81,
+    215.09
+   ]
+  },
+  "fs": 84.95652173913044,
+  "stage": [
+   460.19,
+   50.8,
+   1459.81,
+   229.2
+  ]
+ },
+ "x-avatar.png": {
+  "overflow": false,
+  "boxes": {},
+  "fs": null
+ },
+ "linkedin-banner.png": {
+  "overflow": false,
+  "boxes": {
+   "name": [
+    332.08,
+    27.53,
+    925.92,
+    111.53
+   ],
+   "tag": [
+    332.08,
+    119.63,
+    975.64,
+    154.63
+   ]
+  },
+  "fs": 69.1304347826087,
+  "stage": [
+   152.34,
+   21.91,
+   975.64,
+   167.08
+  ]
+ },
+ "linkedin-logo.png": {
+  "overflow": false,
+  "boxes": {},
+  "fs": null
+ },
+ "facebook-cover.png": {
+  "overflow": false,
+  "boxes": {
+   "name": [
+    400.92,
+    184.8,
+    1498.52,
+    339.8
+   ],
+   "tag": [
+    400.92,
+    355.78,
+    1572.28,
+    420.78
+   ]
+  },
+  "fs": 127.78260869565219,
+  "stage": [
+   68.7,
+   174.33,
+   1572.28,
+   442.66
+  ]
+ },
+ "facebook-profile.png": {
+  "overflow": false,
+  "boxes": {},
+  "fs": null
+ }
+}
