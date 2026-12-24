@@ -10,7 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PAGES = ["index.html", "calm.html", "leads.html", "jobs/index.html", "offer/index.html",
-         "privacy/index.html", "towns/index.html", "404.html"]
+         "privacy/index.html", "towns/index.html", "404.html",
+         "demos/gr-appliance/index.html", "demos/gr-appliance/about.html", "demos/gr-appliance/services.html",
+         "demos/gr-appliance/contact.html"]
 URL_ATTRS = {"a": "href", "link": "href", "script": "src", "img": "src", "iframe": "src",
              "form": "action", "source": "src", "audio": "src", "video": "src", "area": "href"}
 
