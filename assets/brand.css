@@ -14,3 +14,12 @@ a{color:var(--blue)}
 @font-face{font-family:Inter;src:url(/assets/fonts/Inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* Header fixes: the Inquire button never wraps; under 480px only the logo shows (the link keeps its aria-label). */
 /* The pages' own stylesheet sets Archivo on body after this file loads, so the header and footer take Inter explicitly. */
+
+/* a11y-perf (Dec 23): 44px tap targets and visible focus in the footer */
+.sp-footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.sp-footer nav{gap:0 10px}
+.sp-footer a:focus-visible{outline:3px solid #a3e5fc;outline-offset:2px;border-radius:6px}
+html[data-theme=light] .sp-footer a:focus-visible{outline-color:#16609a}
+.sp-footer .brand{min-height:44px}
+.theme-toggle{min-height:44px}
+.sp-footer nav a{min-width:44px;justify-content:center}
