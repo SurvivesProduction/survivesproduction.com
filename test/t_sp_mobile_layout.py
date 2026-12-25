@@ -7,8 +7,9 @@ sets loaded/motion, and calls the page's own paint(t) at the middle of each scen
 interlude peak). narrator.js then writes the subtitle line #narr exactly as in production.
 NARRATOR "on / off": the page has no switch that hides the subtitle line (#narr always shows while the story plays). The only narrator switch
 is the voice button #narr-btn (label 🔇/🔊, which changes the control row width). So "off" = voice off (default), "on" = voice on (audio stubbed).
-ASSUMPTIONS (not measured on a device): a bottom browser bar of 83 px at 402x874 (checked as 'ASSUMED-bar83'); iOS Safari layout uses svh units
-so the real layout viewport may be shorter than 874: the extra profile 402x791 (= 874 - 83) covers that reading."""
+BOTTOM BAR: no 'bar83' assertion any more. The page lays the stage out in svh (the small viewport, which already excludes the browser bar) and the owner's
+screenshots show the controls ending about 746 css px down with the bar starting near 790. The real requirement is 'inside the stage', checked at every size,
+plus the extra profile 402x791 (= 874 minus an ASSUMED 83 px bar) where the stage must still hold every control and text line."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
@@ -20,7 +21,8 @@ def ok(name, cond, detail=""):
 
 # scene text = what the visitor reads (narrator line, active scene headline, months-later card); controls = every visible child of .controls
 SCENE_JS = """()=>{
- const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>1&&r.height>1&&!e.hidden&&!e.closest('[hidden]')};
+ const eff=e=>{let o=1;for(let n=e;n&&n.nodeType===1;n=n.parentElement)o*=+getComputedStyle(n).opacity;return o};
+ const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&eff(e)>.05&&r.width>1&&r.height>1&&!e.hidden&&!e.closest('[hidden]')};
  const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}};
  const text=[],ctl=[];
  const add=(n,e)=>{if(vis(e))text.push([n,box(e)])};
@@ -59,9 +61,6 @@ def run_profile(br, base, prof, out, bar):
                 ok("text-vs-text | %s" % tag, not hh, hh)
             inside = all(b["b"] <= d["stage"]["b"] + 1 and b["t"] >= d["stage"]["t"] - 1 and b["l"] >= -1 and b["r"] <= d["W"] + 1 for _, b in d["text"] + d["ctl"])
             ok("inside-stage | %s" % tag, inside, d)
-            if bar:
-                low = [n for n, b in d["ctl"] + d["text"] if b["b"] > d["H"] - C.BAR_ASSUMED]
-                ok("ASSUMED-bar83 clear | %s" % tag, not low, low)
             if bad or not inside:
                 pg.screenshot(path=os.path.join(out, "FAIL-layout-%s-%s-%s.png" % (pname, sname, vname)))
     # ---- galaxy section (#how): the sticky map must not overlap headline, paragraph, three chips, or the list
