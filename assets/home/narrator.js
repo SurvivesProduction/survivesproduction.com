@@ -28,35 +28,36 @@
     return Math.max(RATE, film / cap);
   };
   window.spSceneRate = rateFor;
-  // ---- Hold variants for comparing on a phone (URL switch; no switch = the behavior above, unchanged) ----
-  // ?hold=A and ?hold=B. Both play at 1.0x and hold scenes 3, 5, 8 at their REST frame (a settled picture) when the scene still needs reading/voice time.
-  // They differ for the scenes with no rest frame (REST[i] null: the film never comes to rest, motion 6..15 through the last 1.4 s):
-  //  A  plays them at 1.0x, no stretching; if reading/voice time still needs it, the film holds on its LAST FRAME before the cut (cut - LAST_FRAME = cut - 0.05 s).
-  //     NOTE: this IS a freeze on a moving frame, but only at the cut (the picture is about to change anyway). The hold check reports it as HOLD-AT-CUT, it does not fail A.
-  //  B  stretches their play rate: film left / time left until max(MIN_HOLD, voice line + STRETCH_MARGIN), clamped to 0.5..1.0, so they never freeze on a moving frame.
-  //     (Only if even 0.5x is too fast does B also hold, on the last frame before the cut, as A does.)
-  // Reading time stays in both: a scene is on screen at least MIN_HOLD, and with the voice on until the line has ended.
+  // ---- Hold variants for comparing on a phone (URL switch ?hold=A or ?hold=B; no switch = the behavior above, unchanged) ----
+  // Rules for both: the film NEVER plays below 0.70x. A scene is on screen at least MIN_HOLD, and with the voice on until its line has ended (+ STRETCH_MARGIN).
+  // Where a scene still needs time, the film is held on its HOLD FRAME (REST[i]: the sharpest readable frame of the scene, outside the zoom into the next scene),
+  // and the held picture drifts slowly (CSS scale 1.00 -> 1.04 over the hold, off with prefers-reduced-motion) so it does not look frozen. The film then plays through the zoom without stopping.
+  //  A  film at 1.0x everywhere, holds only.
+  //  B  stretches the play rate down to 0.70x first, then holds the remainder.
+  // A scene whose REST entry is null (UNSET: no extract table yet) holds on the last frame before the cut (cut - LAST_FRAME, a moving frame; the hold check shows it as UNSET).
   const HOLD_MODE = (m => m === 'A' || m === 'B' ? m : '')(new URLSearchParams(location.search).get('hold'));
-  // REST FRAMES (integrator's motion table, tools/extract_hold_frames.sh on phone.mp4; motion = mean luma change per frame, 0 = identical picture):
+  const MIN_RATE = HOLD_MODE === 'B' ? 0.70 : 1;
+  // HOLD FRAMES: film second per scene. Fill from edge.csv written by tools/extract_hold_frames.sh (highest edge value, outside the last 0.85 s before the cut, and calm).
   const REST = [
-    null,   // 0 intro          none: motion 6..15 over the last 1.4 s
-    null,   // 1 rain           none
-    null,   // 2 records        none
-    16.50,  // 3 website form   settles 16.48-16.57, motion 0.45-0.98 (15.2 was NOT settled: pixel diff .0744)
-    null,   // 4 call the crew  none
-    23.40,  // 5 review         still at 23.34-23.43, motion 0.01
-    null,   // 6 neighbors      none
-    null,   // 7 months later   none
-    37.42   // 8 repair shop    nearly settled 37.33-37.46, motion 1.9-2.1  (scene 9 never holds)
+    null,   // 0 intro          UNSET
+    null,   // 1 rain           UNSET
+    null,   // 2 records        UNSET
+    15.2,   // 3 website form   PROVISIONAL (advisor: readable, edge 25.4 at 15.00; camera still drifts); pick within 14.6-15.4 from the edge table. 16.50 was a blank amber frame (edge 0.3).
+    null,   // 4 call the crew  UNSET
+    null,   // 5 review         UNSET (23.40 lies inside the last 0.85 s before the cut at 23.8: it is in the zoom; re-pick from the edge table)
+    null,   // 6 neighbors      UNSET
+    null,   // 7 months later   UNSET
+    null    // 8 repair shop    UNSET (37.42 lies inside the last 0.85 s before the cut at 37.5; re-pick from the edge table)  (scene 9 never holds)
   ];
-  const LAST_FRAME = 0.05;
+  const LAST_FRAME = 0.05, SLOW_SCALE = 1.04;
   // Measured length in seconds of media/narration/line0..9.mp3 (advisor, Dec 25); the real audio.duration replaces it once the file has loaded.
   const VOICE_S = [5.4, 8.9, 4.7, 6.1, 6.5, 6.4, 3.7, 4.2, 9.2, 14.2], STRETCH_MARGIN = 0.4;
-  // What the hold check reads. times[i] = film time of the rest frame, null = no rest frame (the scene is stretched) or no hold. Default mode: the old end - 0.25.
+  // What the hold check reads. times[i] = film time of the hold frame, null = UNSET. Default mode: the old end - 0.25.
   window.spHold = {
     mode: HOLD_MODE || 'default',
+    minRate: HOLD_MODE ? MIN_RATE : null,
     times: Array.from({ length: 10 }, (_, i) => i >= 9 ? null : !HOLD_MODE ? (cuts[i + 1] || 41) - 0.25 : REST[i]),
-    stretch: Array.from({ length: 10 }, (_, i) => HOLD_MODE === 'B' && i < 9 && REST[i] == null)
+    stretch: Array.from({ length: 10 }, (_, i) => HOLD_MODE === 'B' && i < 9)
   };
   const MIN_HOLD = 3800;          // ms each scene stays on screen at least, when playing on its own
   const q = s => document.querySelector(s);
@@ -66,16 +67,21 @@
   const audio = new Audio(); audio.preload = 'none';
   let voiceOn = false, cur = -1, sceneStart = 0, holding = false, speaking = false;
   const voiceLen = i => (audio.src.endsWith('line' + i + '.mp3') && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : VOICE_S[i];
-  // Film speed while the story plays on its own: today's rateFor, or in the variants 1.0x, stretched for the scenes that have no rest frame.
-  const stretches = i => HOLD_MODE === 'B' && i < 9 && REST[i] == null;
+  // Seconds a scene must still stay on screen: MIN_HOLD, and with the voice on its whole line (+ margin), minus what has passed.
+  const needRem = i => Math.max(MIN_HOLD / 1000, voiceOn ? voiceLen(i) + STRETCH_MARGIN : 0) - (performance.now() - sceneStart) / 1000;
+  // Film speed while the story plays on its own: today's rateFor, or in the variants film left / time left, between MIN_RATE (A 1.0, B 0.70) and 1.0.
   const playRate = i => {
     if (!HOLD_MODE) return rateFor(i);
-    if (stretches(i)) {
-      const need = Math.max(MIN_HOLD / 1000, voiceOn ? voiceLen(i) + STRETCH_MARGIN : 0) - (performance.now() - sceneStart) / 1000;
-      const left = (cuts[i + 1] || 41) - vid.currentTime;
-      return need > 0.05 && left > 0 ? Math.min(1, Math.max(0.5, left / need)) : 1;
-    }
-    return 1;
+    if (i >= 9) return 1;
+    const need = needRem(i), left = (cuts[i + 1] || 41) - vid.currentTime;
+    return need > 0.05 && left > 0 ? Math.min(1, Math.max(MIN_RATE, left / need)) : 1;
+  };
+  // Slow drift of the paused picture (scale property: it composes with story.js's own transform on the video).
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drift = (on, secs) => {
+    if (reduced()) return;
+    if (on) { vid.style.transition = 'scale ' + Math.max(0.3, secs) + 's linear'; vid.style.scale = String(SLOW_SCALE); }
+    else if (vid.style.scale) { vid.style.transition = 'scale .35s ease-out'; vid.style.scale = '1'; }
   };
   audio.addEventListener('playing', () => { speaking = true; });
   audio.addEventListener('ended', () => { speaking = false; });
@@ -102,17 +108,17 @@
   setInterval(() => {
     const playing = document.body.classList.contains('playingStory');
     sub.classList.toggle('on', playing);
-    if (!playing) { if (cur !== -1) audio.pause(); cur = -1; return; }
+    if (!playing) { if (cur !== -1) audio.pause(); cur = -1; holding = false; drift(false); return; }
     const t = vid.currentTime, i = scene(t);
     if (i !== cur) {
-      cur = i; sceneStart = performance.now();
+      cur = i; sceneStart = performance.now(); if (HOLD_MODE) { holding = false; drift(false); }
       if (auto) vid.playbackRate = playRate(i);
       sub.textContent = LINES[i];
       // Speak only once the visitor settles on a scene (fast scrolling won't chatter).
       setTimeout(() => { if (cur === i) say(i); }, auto ? 0 : 450);
     }
     if (!auto) { holding = false; return; }
-    if (stretches(i) && !holding && !vid.paused) {
+    if (HOLD_MODE && !holding && !vid.paused) {
       const r = playRate(i); if (Math.abs(r - vid.playbackRate) > 0.01) vid.playbackRate = r;
     }
     holdStep();
@@ -123,10 +129,15 @@
     const t = vid.currentTime, i = scene(t);
     if (i !== cur) return;
     const end = cuts[i + 1] || 41;
+    if (HOLD_MODE) {
+      // variants: hold on the hold frame while the time still needed exceeds what the rest of the scene takes at MIN_RATE; resume when it no longer does
+      const at = REST[i] != null ? REST[i] : end - LAST_FRAME, extra = needRem(i) - (end - t) / MIN_RATE;
+      if (!holding && i < 9 && t >= at && extra > 0.05 && !vid.paused) { holding = true; vid.pause(); drift(true, extra); }
+      else if (holding && extra <= 0.05) { holding = false; drift(false); vid.playbackRate = playRate(i); vid.play().catch(() => {}); }
+      return;
+    }
     const needs = performance.now() - sceneStart < MIN_HOLD || (voiceOn && speaking);
-    // default: end - 0.25. Variants: the rest frame, or for a no-rest scene the last frame before the cut (A: the normal case; B: only if 0.5x is not slow enough).
-    const at = !HOLD_MODE ? end - 0.25 : REST[i] != null ? REST[i] : end - LAST_FRAME;
-    if (!holding && needs && t >= at && !vid.paused && i < 9) { holding = true; vid.pause(); }
+    if (!holding && needs && t > end - 0.25 && !vid.paused && i < 9) { holding = true; vid.pause(); }
     else if (holding && !needs) { holding = false; vid.play().catch(() => {}); }
   }
   // The 100 ms scene tick is too coarse to stop on a rest frame at 1.0x: in the variants the hold test also runs every 20 ms.
