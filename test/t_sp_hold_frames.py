@@ -13,6 +13,9 @@ SCENES WITHOUT A REST FRAME (variants A and B, window.spHold.times[i] === null f
 The page is put in real autoplay (click #play; voice off, then voice on), the film clock vid.currentTime is sampled every 50 ms for the whole run, and any stretch where it
 stays unchanged for more than 0.3 s is a freeze. Each freeze is then judged by the same pixel test at its frozen time: on a MOVING frame (diff above the threshold) it is the bug
 -> FAIL 'frozen on a moving frame'; on a settled frame (diff <= threshold) it is fine. Per scene one line 'PASS|FAIL | hold=A scene N name | autoplay voice-off/on | longest freeze ..'.
+VARIANT DIFFERENCE (tied here): window.spHold.stretch[i] says whether the variant stretches the play rate for scene i. A: stretch is false everywhere (1.0x), and a no-rest scene
+that still needs reading/voice time holds on the film's last frame before the cut (cut - 0.05 s). That IS a freeze on a moving frame, but only at the cut, so for A it is REPORTED, NOT FAILED:
+'HOLD-AT-CUT | ... | length Ns' (a freeze on a moving frame at t >= cut - 0.15 s). B: stretch is true for the no-rest scenes 0,1,2,4,6,7, and B must have NO freeze on a moving frame at all (a freeze at the cut fails in B).
 Scenes with a rest frame get both: the pixel check at the rest time and the freeze check (a freeze there is expected, and passes only on a settled frame).
 --out DIR: on a FAIL both frames are saved as DIR/HOLDFAIL-<mode>-scene<N>-a.png and -b.png.
 Film used: media/phone.mp4 only (story.js line 64 picks it on phones); wide.mp4 shares the cuts but its keyframes differ and it is not tested here.
@@ -111,6 +114,10 @@ def main():
                 if not sp or sp.get("mode") != mode:
                     emit("FAIL", "hold=%s | not implemented: window.spHold missing or wrong mode" % mode, sp); ctx.close(); continue
                 times = sp["times"]
+                want = [mode == "B" and i < 9 and times[i] is None for i in range(10)]
+                got = [bool(x) for x in (sp.get("stretch") or [None] * 10)]
+                same = got == want
+                emit("PASS" if same else "FAIL", "hold=%s | spHold.stretch is %s" % (mode, "stretch for the no-rest scenes only in B, nowhere in A" ), "" if same else {"page": sp.get("stretch"), "want": want})
             todo = [(i, t) for i, t in enumerate(times) if t is not None]
             ts = []
             for i, t in todo: ts += [t, round(t + DT, 3)]
@@ -131,20 +138,22 @@ def main():
                 S = pg.evaluate("()=>window.__S"); fr = freezes(S, cuts)
                 if fr:
                     fz = pg.evaluate(GRAB, ["media/phone.mp4", [x for f in fr for x in (round(f[0], 3), round(f[0] + DT, 3))], W, H])
-                bad = {}; worst = {}
+                bad = {}; worst = {}; atcut = {}
                 for k, (t, dur, sc) in enumerate(fr):
                     d = diff(fz[2 * k]["px"], fz[2 * k + 1]["px"])
                     worst[sc] = max(worst.get(sc, 0), dur)
-                    if d > thr: bad.setdefault(sc, []).append("t=%.2f %.1fs diff=%.4f" % (t, dur, d)); save(out, mode + ("-von" if voice else "-voff"), sc, fz[2 * k], fz[2 * k + 1])
+                    if d > thr and mode == "A" and t >= cuts[sc + 1] - 0.15: atcut[sc] = atcut.get(sc, 0) + dur
+                    elif d > thr: bad.setdefault(sc, []).append("t=%.2f %.1fs diff=%.4f" % (t, dur, d)); save(out, mode + ("-von" if voice else "-voff"), sc, fz[2 * k], fz[2 * k + 1])
                 for sc in range(10):
                     if sc == 9: continue
                     rest = "rest %.2f" % times[sc] if times[sc] is not None else "no rest frame"
+                    if sc in atcut: emit("HOLD-AT-CUT", "hold=%s scene %d %s | autoplay voice-%s | frozen on the last frame before the cut (a moving frame)" % (mode, sc, NAMES[sc], "on" if voice else "off"), "length %.1fs" % atcut[sc])
                     emit("FAIL" if sc in bad else "PASS", "hold=%s scene %d %s | autoplay voice-%s | %s | longest freeze %.1fs" % (mode, sc, NAMES[sc], "on" if voice else "off", rest, worst.get(sc, 0)),
                          ("frozen on a moving frame: " + "; ".join(bad[sc])) if sc in bad else "")
             ctx.close()
         br.close()
     srv.shutdown()
-    print("SUMMARY | %d PASS, %d FAIL" % (R.count("PASS"), R.count("FAIL")))
+    print("SUMMARY | %d PASS, %d FAIL, %d HOLD-AT-CUT (reported, not failed)" % (R.count("PASS"), R.count("FAIL"), R.count("HOLD-AT-CUT")))
     sys.exit(1 if "FAIL" in R else 0)
 
 if __name__ == "__main__": main()
