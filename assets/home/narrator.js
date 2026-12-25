@@ -34,21 +34,22 @@
   // and the held picture drifts slowly (CSS scale 1.00 -> 1.04 over the hold, off with prefers-reduced-motion) so it does not look frozen. The film then plays through the zoom without stopping.
   //  A  film at 1.0x everywhere, holds only.
   //  B  stretches the play rate down to 0.70x first, then holds the remainder.
-  // A scene whose REST entry is null (UNSET: no extract table yet) holds on the last frame before the cut (cut - LAST_FRAME, a moving frame; the hold check shows it as UNSET).
+  // A scene whose REST entry is null (UNSET) holds on the last frame before the cut (cut - LAST_FRAME, a moving frame; the hold check shows it as UNSET).
   const HOLD_MODE = (m => m === 'A' || m === 'B' ? m : '')(new URLSearchParams(location.search).get('hold'));
   const MIN_RATE = HOLD_MODE === 'B' ? 0.70 : 1;
-  // HOLD FRAMES: film second per scene. Fill from edge.csv written by tools/extract_hold_frames.sh (highest edge value, outside the last 0.85 s before the cut, and calm).
+  // HOLD FRAMES: film second per scene, from tools/pick_hold_frames.py (edge.csv + motion.csv written by tools/extract_hold_frames.sh).
   const REST = [
-    null,   // 0 intro          UNSET
-    null,   // 1 rain           UNSET
-    null,   // 2 records        UNSET
-    15.2,   // 3 website form   PROVISIONAL (advisor: readable, edge 25.4 at 15.00; camera still drifts); pick within 14.6-15.4 from the edge table. 16.50 was a blank amber frame (edge 0.3).
-    null,   // 4 call the crew  UNSET
-    null,   // 5 review         UNSET (23.40 lies inside the last 0.85 s before the cut at 23.8: it is in the zoom; re-pick from the edge table)
-    null,   // 6 neighbors      UNSET
-    null,   // 7 months later   UNSET
-    null    // 8 repair shop    UNSET (37.42 lies inside the last 0.85 s before the cut at 37.5; re-pick from the edge table)  (scene 9 never holds)
+    3.00,   // 0 intro          provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Window 0-3.1; motion about 12 everywhere (continuous camera move).
+    9.30,   // 1 rain           provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Continuous camera move (motion 6-14).
+    12.76,  // 2 records        provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Continuous camera move.
+    15.15,  // 3 website form   provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Highest edge (64.2) in the advisor's 14.6-15.4 range; camera still drifts (motion about 13). 16.50 was blank amber.
+    21.25,  // 4 call the crew  provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Continuous camera move.
+    22.85,  // 5 review         provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Only 22.55-22.85 lies outside the zoom; motion 0.3, edge 58 (readable and still).
+    26.45,  // 6 neighbors      provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Latest readable frame in the lowest third of motion (7.1); continuous camera move.
+    30.08,  // 7 months later   provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Continuous camera move.
+    35.65   // 8 repair shop    provisional from edge/motion tables 18:37, replace by pick_hold_frames output. Latest frame with edge >= half the max (31.2 of 62); the motion table does not reach it. 36.4 has edge 14: blurred. (scene 9 never holds)
   ];
+  // HONEST LIMIT: scenes 0,1,2,4,6,7 move continuously (motion 6-14 at every frame), so no frame is both readable and motionless; their hold relies on the slow scale drift.
   const LAST_FRAME = 0.05, SLOW_SCALE = 1.04;
   // Measured length in seconds of media/narration/line0..9.mp3 (advisor, Dec 25); the real audio.duration replaces it once the file has loaded.
   const VOICE_S = [5.4, 8.9, 4.7, 6.1, 6.5, 6.4, 3.7, 4.2, 9.2, 14.2], STRETCH_MARGIN = 0.4;
