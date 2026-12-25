@@ -106,7 +106,8 @@ footer nav a{color:var(--blue)}
 .stats b{color:var(--gold);font-weight:700}
 #how{align-items:start}
 .how-map{position:sticky;top:80px}
-@media(max-width:760px){.how-map{position:sticky;top:60px;z-index:1;background:#0a1424e6;border-radius:14px}}
+/* Phones: the map is a full-width square, so pinning it would cover the headline, paragraph, chips and list as they scroll under it. It scrolls with the page instead. */
+@media(max-width:760px){.how-map{position:static;border-radius:14px}}
 /* Grand slam offer */
 .lede{max-width:60ch}
 .slam{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:4vw}
