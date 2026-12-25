@@ -29,13 +29,13 @@
   };
   window.spSceneRate = rateFor;
   // ---- Hold variants for comparing on a phone (URL switch; no switch = the behavior above, unchanged) ----
-  // ?hold=A and ?hold=B (identical for now: B used to differ only by stretching the rain scene, which A now does too).
-  // Every scene plays at 1.0x unless it is stretched. Two kinds of scene:
-  //  * REST scene (REST[i] is a number): plays at 1.0x; when the scene still needs reading/voice time it holds at the rest frame, a film time where the picture is settled.
-  //  * no-rest scene (REST[i] is null: the film never comes to rest, motion 6..15 through the last 1.4 s): never held on a moving frame. Its play rate is
-  //    film left / time left until max(MIN_HOLD, voice line + STRETCH_MARGIN), clamped to 0.5..1.0. If even 0.5x is too fast for the reading time, the film plays on at 0.5x
-  //    and holds ONLY on its last frame before the cut (end - LAST_FRAME, about one 24 fps frame): that is the one place a freeze can still happen, and it is on a moving frame.
-  // Reading time stays: a scene is on screen at least MIN_HOLD, and with the voice on until the line has ended.
+  // ?hold=A and ?hold=B. Both play at 1.0x and hold scenes 3, 5, 8 at their REST frame (a settled picture) when the scene still needs reading/voice time.
+  // They differ for the scenes with no rest frame (REST[i] null: the film never comes to rest, motion 6..15 through the last 1.4 s):
+  //  A  plays them at 1.0x, no stretching; if reading/voice time still needs it, the film holds on its LAST FRAME before the cut (cut - LAST_FRAME = cut - 0.05 s).
+  //     NOTE: this IS a freeze on a moving frame, but only at the cut (the picture is about to change anyway). The hold check reports it as HOLD-AT-CUT, it does not fail A.
+  //  B  stretches their play rate: film left / time left until max(MIN_HOLD, voice line + STRETCH_MARGIN), clamped to 0.5..1.0, so they never freeze on a moving frame.
+  //     (Only if even 0.5x is too fast does B also hold, on the last frame before the cut, as A does.)
+  // Reading time stays in both: a scene is on screen at least MIN_HOLD, and with the voice on until the line has ended.
   const HOLD_MODE = (m => m === 'A' || m === 'B' ? m : '')(new URLSearchParams(location.search).get('hold'));
   // REST FRAMES (integrator's motion table, tools/extract_hold_frames.sh on phone.mp4; motion = mean luma change per frame, 0 = identical picture):
   const REST = [
@@ -55,7 +55,8 @@
   // What the hold check reads. times[i] = film time of the rest frame, null = no rest frame (the scene is stretched) or no hold. Default mode: the old end - 0.25.
   window.spHold = {
     mode: HOLD_MODE || 'default',
-    times: Array.from({ length: 10 }, (_, i) => i >= 9 ? null : !HOLD_MODE ? (cuts[i + 1] || 41) - 0.25 : REST[i])
+    times: Array.from({ length: 10 }, (_, i) => i >= 9 ? null : !HOLD_MODE ? (cuts[i + 1] || 41) - 0.25 : REST[i]),
+    stretch: Array.from({ length: 10 }, (_, i) => HOLD_MODE === 'B' && i < 9 && REST[i] == null)
   };
   const MIN_HOLD = 3800;          // ms each scene stays on screen at least, when playing on its own
   const q = s => document.querySelector(s);
@@ -66,7 +67,7 @@
   let voiceOn = false, cur = -1, sceneStart = 0, holding = false, speaking = false;
   const voiceLen = i => (audio.src.endsWith('line' + i + '.mp3') && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : VOICE_S[i];
   // Film speed while the story plays on its own: today's rateFor, or in the variants 1.0x, stretched for the scenes that have no rest frame.
-  const stretches = i => HOLD_MODE && i < 9 && REST[i] == null;
+  const stretches = i => HOLD_MODE === 'B' && i < 9 && REST[i] == null;
   const playRate = i => {
     if (!HOLD_MODE) return rateFor(i);
     if (stretches(i)) {
@@ -123,8 +124,8 @@
     if (i !== cur) return;
     const end = cuts[i + 1] || 41;
     const needs = performance.now() - sceneStart < MIN_HOLD || (voiceOn && speaking);
-    // default: end - 0.25. Variants: the rest frame, or for a no-rest scene only the last frame before the cut.
-    const at = !HOLD_MODE ? end - 0.25 : stretches(i) ? end - LAST_FRAME : REST[i];
+    // default: end - 0.25. Variants: the rest frame, or for a no-rest scene the last frame before the cut (A: the normal case; B: only if 0.5x is not slow enough).
+    const at = !HOLD_MODE ? end - 0.25 : REST[i] != null ? REST[i] : end - LAST_FRAME;
     if (!holding && needs && t >= at && !vid.paused && i < 9) { holding = true; vid.pause(); }
     else if (holding && !needs) { holding = false; vid.play().catch(() => {}); }
   }
