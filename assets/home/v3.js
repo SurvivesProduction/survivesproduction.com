@@ -35,18 +35,22 @@
   // stacked from the bottom edge up, so they can never overlap. The controls and the text are
   // measured (they wrap differently per width) and the card is placed above both. See v3.css, .stage.fin.
   const stageEl = q('.stage'), ctlEl = q('.controls'), narrEl = q('#narr');
+  // Phones: the same measured stack now serves every scene (controls on the bottom, then the narration line, then the headline), see v3.css.
   function reserveFinale() {
-    if (!stageEl.classList.contains('fin')) return;
+    if (!document.body.classList.contains('motion')) return;
     const sb = stageEl.getBoundingClientRect(), cb = ctlEl.getBoundingClientRect();
     stageEl.style.setProperty('--fin-ctl', Math.max(0, Math.ceil(sb.bottom - cb.top)) + 'px');
     stageEl.style.setProperty('--fin-text', Math.ceil(narrEl.offsetHeight) + 'px');
   }
   if (window.ResizeObserver) { const ro = new ResizeObserver(reserveFinale); ro.observe(narrEl); ro.observe(ctlEl); }
   addEventListener('resize', reserveFinale);
+  addEventListener('load', reserveFinale);
+  reserveFinale();
   window.v3paint = function (t, show, sceneIndex) {
     const step = stepAt(t);
+    const wasFin = stageEl.classList.contains('fin');
     stageEl.classList.toggle('fin', !!show && sceneIndex === 9);
-    reserveFinale();
+    if (wasFin !== stageEl.classList.contains('fin')) reserveFinale();  // otherwise the observers below keep the numbers current (no forced layout per frame)
     // The months-later interlude: Orbit takes the screen while the beam jumps to the repair shop.
     const inter = show ? Math.min(smooth(clamp01((t - 26.8) / 0.6)), smooth(clamp01((29.0 - t) / 0.6))) : 0;
     const fin = show ? smooth(clamp01((t - 35.6) / 1.5)) : 0;

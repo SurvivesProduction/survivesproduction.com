@@ -237,3 +237,11 @@ body.light #fields textarea{background:#fff;color:#0d1b2e;border-color:#76889f}
 /* Finale: card, narration text and controls are stacked from the bottom edge up (heights measured in v3.js), so they never intersect. */
 .motion .stage.fin #narr{bottom:calc(var(--fin-ctl,86px) + 14px)}
 .motion .stage.fin #scene9 h2{bottom:calc(var(--fin-ctl,86px) + var(--fin-text,72px) + 30px);transform:translateX(-50%)}
+
+/* Phones, every scene: controls at the bottom, the narration line above them, the headline above that. The two heights are measured in v3.js
+   (--fin-ctl, --fin-text), so a wrapped control row or a long narration line moves the text up instead of running behind the buttons. */
+@media(max-width:760px){
+ .motion #narr{bottom:calc(var(--fin-ctl,96px) + 10px)}
+ .motion article h2{bottom:calc(var(--fin-ctl,96px) + var(--fin-text,72px) + 22px)}
+ .motion #interlude{padding-bottom:calc(var(--fin-ctl,96px) + 16px)}
+}
