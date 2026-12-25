@@ -109,6 +109,9 @@ def main():
             ctx = C.context(br, 402, 874, 3, True); pg = ctx.new_page()
             pg.goto(base + "/index.html" + ("" if mode == "default" else "?hold=" + mode))
             pg.wait_for_function("()=>typeof cuts!=='undefined'")
+            # v3.js clicks #play by itself 2.6 s after load when the page is at the very top: a later test click would then PAUSE the film (the cause of the
+            # 180 s stall at t=1.15 in the first voice-off runs). Scrolling 10 px right away switches that off; the test starts autoplay itself.
+            pg.evaluate("scrollTo(0,10)")
             cuts = pg.evaluate("()=>cuts")
             if not pg.evaluate("()=>!!document.createElement('video').canPlayType('video/mp4; codecs=\"avc1.42E01E\"')"):
                 emit("FAIL", "hold=%s | this browser cannot decode H.264" % mode); ctx.close(); continue
@@ -148,9 +151,16 @@ def main():
             # real autoplay: no freeze outside a passing hold frame, never below 0.70x; voice off then on
             for voice in (False, True):
                 vname = "on" if voice else "off"
-                if voice: pg.reload(); pg.wait_for_function("()=>typeof cuts!=='undefined'&&!!window.spHold")
-                if voice: pg.evaluate("()=>document.querySelector('#narr-btn').click()")
-                pg.evaluate(SAMPLE); pg.click("#play")
+                if voice:
+                    pg.reload(); pg.wait_for_function("()=>typeof cuts!=='undefined'&&!!window.spHold"); pg.evaluate("scrollTo(0,10)")
+                    pg.evaluate("()=>document.querySelector('#narr-btn').click()")
+                pg.wait_for_function("()=>document.body.classList.contains('motion')")
+                pg.evaluate(SAMPLE)
+                if not pg.evaluate("()=>auto"): pg.click("#play")      # only start it when the page has not started it (a click while playing pauses)
+                try: pg.wait_for_function("()=>vid.currentTime>0.3&&!vid.paused", timeout=3000)
+                except Exception:
+                    emit("FAIL", "hold=%s autoplay voice-%s | autoplay did not start (film clock did not advance within 3 s)" % (mode, vname), pg.evaluate("()=>({auto,t:vid.currentTime,paused:vid.paused,src:vid.currentSrc,err:vid.error&&vid.error.code})"))
+                    continue
                 try: pg.wait_for_function("()=>window.__done", timeout=180000, polling=500)
                 except Exception: emit("FAIL", "hold=%s autoplay voice-%s | the film did not reach its end within 180 s" % (mode, vname))
                 S = pg.evaluate("()=>window.__S")
