@@ -237,3 +237,14 @@ body.light #fields textarea{background:#fff;color:#0d1b2e;border-color:#76889f}
 /* Finale: card, narration text and controls are stacked from the bottom edge up (heights measured in v3.js), so they never intersect. */
 .motion .stage.fin #narr{bottom:calc(var(--fin-ctl,86px) + 14px)}
 .motion .stage.fin #scene9 h2{bottom:calc(var(--fin-ctl,86px) + var(--fin-text,72px) + 30px);transform:translateX(-50%)}
+
+/* a11y-perf (Dec 23): 44px tap targets for the story controls and finale cards */
+#links button{min-height:44px}
+button.link{min-height:44px;display:inline-flex;align-items:center}
+#swap,#play,#skip{min-height:44px}
+#cue,#skipstory{display:inline-flex;align-items:center;min-height:44px}
+footer nav a,footer .brand{display:inline-flex;align-items:center;min-height:44px}
+footer nav{gap:0 12px}
+footer a:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+body.light footer a:focus-visible{outline-color:#16609a}
+footer nav a{min-width:44px;justify-content:center}
