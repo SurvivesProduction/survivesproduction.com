@@ -28,14 +28,15 @@
     return Math.max(RATE, film / cap);
   };
   window.spSceneRate = rateFor;
-  // ---- Hold variants for comparing on a phone (URL switch ?hold=A or ?hold=B; no switch = the behavior above, unchanged) ----
+  // ---- Hold modes (URL switch ?hold=): no switch or any other value = B (the default, chosen after the phone check); ?hold=A = A; ?hold=off = the old timing above (rateFor, hold at cut - 0.25) ----
   // Rules for both: the film NEVER plays below 0.70x. A scene is on screen at least MIN_HOLD, and with the voice on until its line has ended (+ STRETCH_MARGIN).
   // Where a scene still needs time, the film is held on its HOLD FRAME (REST[i]: the sharpest readable frame of the scene, outside the zoom into the next scene),
   // and the held picture drifts slowly (CSS scale 1.00 -> 1.04 over the hold, off with prefers-reduced-motion) so it does not look frozen. The film then plays through the zoom without stopping.
   //  A  film at 1.0x everywhere, holds only.
   //  B  stretches the play rate down to 0.70x first, then holds the remainder.
   // A scene whose REST entry is null (UNSET) holds on the last frame before the cut (cut - LAST_FRAME, a moving frame; the hold check shows it as UNSET).
-  const HOLD_MODE = (m => m === 'A' || m === 'B' ? m : '')(new URLSearchParams(location.search).get('hold'));
+  // HOLD_MODE is '' only for ?hold=off (the old timing); everything else that is not 'A' is B.
+  const HOLD_MODE = (m => m === 'off' ? '' : m === 'A' ? 'A' : 'B')(new URLSearchParams(location.search).get('hold'));
   const MIN_RATE = HOLD_MODE === 'B' ? 0.70 : 1;
   // HOLD FRAMES: film second per scene, from tools/pick_hold_frames.py (edge.csv + motion.csv written by tools/extract_hold_frames.sh).
   const REST = [
@@ -53,9 +54,9 @@
   const LAST_FRAME = 0.05, SLOW_SCALE = 1.04;
   // Measured length in seconds of media/narration/line0..9.mp3 (advisor, Dec 25); the real audio.duration replaces it once the file has loaded.
   const VOICE_S = [5.4, 8.9, 4.7, 6.1, 6.5, 6.4, 3.7, 4.2, 9.2, 14.2], STRETCH_MARGIN = 0.4;
-  // What the hold check reads. times[i] = film time of the hold frame, null = UNSET. Default mode: the old end - 0.25.
+  // What the hold check reads. times[i] = film time of the hold frame, null = UNSET. Off mode: the old end - 0.25.
   window.spHold = {
-    mode: HOLD_MODE || 'default',
+    mode: HOLD_MODE || 'off',
     minRate: HOLD_MODE ? MIN_RATE : null,
     times: Array.from({ length: 10 }, (_, i) => i >= 9 ? null : !HOLD_MODE ? (cuts[i + 1] || 41) - 0.25 : REST[i]),
     stretch: Array.from({ length: 10 }, (_, i) => HOLD_MODE === 'B' && i < 9)
@@ -124,7 +125,7 @@
     }
     holdStep();
   }, 100);
-  // Hold at the end of a scene (default: 0.25 s before the cut; variants: at the rest frame) until it has been readable long enough and the voice is done.
+  // Hold at the end of a scene (off: 0.25 s before the cut; A and B: at the rest frame) until it has been readable long enough and the voice is done.
   function holdStep() {
     if (!auto || cur < 0) return;
     const t = vid.currentTime, i = scene(t);

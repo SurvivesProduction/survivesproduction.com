@@ -1,5 +1,5 @@
 """Hold-frame check for autoplay of the home story (crew/sp-lag-1225). Local only; not run by the crew that wrote it.
-Usage: ~/work/orbit/test/.venv/bin/python test/t_sp_hold_frames.py --out DIR [--hold default,A,B] [--thr 0.012] [--calm 0.08]
+Usage: ~/work/orbit/test/.venv/bin/python test/t_sp_hold_frames.py --out DIR [--hold default,A,B,off] [--thr 0.012] [--calm 0.08]
 
 WHAT IT CHECKS. In autoplay narrator.js pauses the film on a "hold" frame until the scene has been up long enough (3.8 s, and with the narrator on its voice line has ended).
 A held frame must be (1) READABLE, (2) CALM and (3) NOT INSIDE A ZOOM; and the film must never play below 0.70x in the variants. All frames are read from media/phone.mp4 in a fresh <video>
@@ -12,12 +12,16 @@ in Chrome (H.264), seeked to t and t+0.08, drawn at 180x320.
       (the page also scales it slowly while it holds). BOTH THRESHOLDS ARE UNCALIBRATED: every value is printed.
   (3) NOT IN A ZOOM: t < cut - ZOOM_LEAD (0.85 s: the advisor sees scene 3 inside the zoom from 15.8 s, cut 16.65), the last stretch of film before the cut.
   (4) MIN RATE: in A and B autoplay the film's playbackRate must never be below 0.70 while playing (sampled every 50 ms).
-Prints 'PASS | ...' / 'FAIL | ...' (readable / calm / zoom values on every line) or 'UNSET | ...' (the variant has no hold frame for that scene yet: not tested, not a fail).
+Prints 'INFO | ...' for the off scenes (informational) and 'PASS | ...' / 'FAIL | ...' (readable / calm / zoom values on every line) or 'UNSET | ...' (the variant has no hold frame for that scene yet: not tested, not a fail).
 --out DIR: on a FAIL both frames are saved as DIR/HOLDFAIL-<mode>-scene<N>-a.png and -b.png.
 
 WHICH HOLD TIMES:
-  default (no ?hold=): today's behavior, cuts[i+1] - 0.25 for scenes 0..8 (narrator.js 'end - 0.25', 'i < 9'), duplicated here (HOLD_LEAD, LAST_HELD_SCENE) with a tie-check against the source.
-          EXPECTED RED: every default hold lies inside the zoom and most are moving (first run: diffs .0627 .0618 .0871 .0278 .0920 .0396 .0534 .0610 .0128).
+  default (no ?hold=): behaves as B (the owner chose B after the phone check). The page's window.spHold must report mode B, minRate 0.70, stretch true for scenes 0..8, and its hold
+          times are judged like B's. The autoplay run is not repeated for default (same code path as ?hold=B, covered by the B scenes).
+  ?hold=<anything else than A, B, off> (e.g. x): falls back to B (checked with ?hold=x, mode/minRate/stretch only).
+  off (?hold=off): the OLD timing, cuts[i+1] - 0.25 for scenes 0..8 (narrator.js 'end - 0.25', 'i < 9'), duplicated here (HOLD_LEAD, LAST_HELD_SCENE) with a tie-check against the source.
+          EXPECTED RED on the pixel conditions: every old hold lies inside the zoom and most are moving (first run: diffs .0627 .0618 .0871 .0278 .0920 .0396 .0534 .0610 .0128).
+          That documents the old behaviour: off scenes print INFO, never FAIL, and do not count in the summary's FAIL. Only the tie-checks on 'off' (source text, spHold mode 'off', times) can FAIL.
   ?hold=A / ?hold=B: window.spHold.times (number = the hold frame, null = UNSET), window.spHold.minRate (A 1.0, B 0.70), window.spHold.stretch (B true for scenes 0..8, A false).
   A: film at 1.0x, holds only. B: stretches down to 0.70x first, then holds for the remainder.
 AUTOPLAY FREEZE CHECK (A and B, voice off and on): the page is put in real autoplay (click #play), vid.currentTime is sampled every 50 ms, a stretch where it stays unchanged > 0.3 s is a freeze.
@@ -104,7 +108,7 @@ def judge(t, cut, edge, emax, d, thr, calm, sc):
 
 def main():
     out = C.arg_out(); a = sys.argv[1:]
-    modes = (a[a.index("--hold") + 1] if "--hold" in a else "default,A,B").split(",")
+    modes = (a[a.index("--hold") + 1] if "--hold" in a else "default,A,B,off").split(",")
     thr = float(a[a.index("--thr") + 1]) if "--thr" in a else 0.012
     calm = float(a[a.index("--calm") + 1]) if "--calm" in a else 0.08
     tie_check()
@@ -115,6 +119,7 @@ def main():
         for mode in modes:
             ctx = C.context(br, 402, 874, 3, True); pg = ctx.new_page()
             pg.goto(base + "/index.html" + ("" if mode == "default" else "?hold=" + mode))
+            eff = "B" if mode == "default" else mode      # the mode the page must report
             pg.wait_for_function("()=>typeof cuts!=='undefined'")
             # v3.js clicks #play by itself 2.6 s after load when the page is at the very top: a later test click would then PAUSE the film (the cause of the
             # 180 s stall at t=1.15 in the first voice-off runs). Scrolling 10 px right away switches that off; the test starts autoplay itself.
@@ -129,22 +134,28 @@ def main():
                 print("INFO | sharpest-frame edge per scene 0..8: " + " ".join("%.1f" % e for e in emax), flush=True)
             default_times = [round(cuts[i + 1] - HOLD_LEAD, 3) if i <= LAST_HELD_SCENE else None for i in range(10)]
             sp = pg.evaluate("()=>window.spHold||null")
-            if mode == "default":
+            if mode == "off":
                 times = default_times
-                if sp and sp.get("mode") in ("", "default", None):
-                    same = [None if x is None else round(x, 3) for x in sp["times"]] == default_times
-                    emit("PASS" if same else "FAIL", "tie-check page default hold times equal the duplicated ones", "" if same else {"page": sp["times"], "test": default_times})
+                if not sp or sp.get("mode") != "off":
+                    emit("FAIL", "hold=off | tie-check: window.spHold missing or mode is not 'off'", sp); ctx.close(); continue
+                same = [None if x is None else round(x, 3) for x in sp["times"]] == default_times
+                emit("PASS" if same else "FAIL", "tie-check hold=off page hold times equal the duplicated old ones", "" if same else {"page": sp["times"], "test": default_times})
+                emit("PASS" if sp.get("minRate") is None else "FAIL", "tie-check hold=off | spHold.minRate is null (old timing has no variant rate floor)", sp.get("minRate"))
             else:
-                if not sp or sp.get("mode") != mode:
-                    emit("FAIL", "hold=%s | not implemented: window.spHold missing or wrong mode" % mode, sp); ctx.close(); continue
+                if not sp or sp.get("mode") != eff:
+                    emit("FAIL", "hold=%s | window.spHold missing or wrong mode (want %s)" % (mode, eff), sp); ctx.close(); continue
                 times = sp["times"]
-                want_st = [mode == "B" and i < 9 for i in range(10)]; got_st = [bool(x) for x in (sp.get("stretch") or [None] * 10)]
+                want_st = [eff == "B" and i < 9 for i in range(10)]; got_st = [bool(x) for x in (sp.get("stretch") or [None] * 10)]
                 emit("PASS" if got_st == want_st else "FAIL", "hold=%s | spHold.stretch: B stretches every scene 0..8, A none" % mode, "" if got_st == want_st else {"page": sp.get("stretch")})
-                want_r = 1.0 if mode == "A" else MIN_RATE
+                want_r = 1.0 if eff == "A" else MIN_RATE
                 emit("PASS" if abs((sp.get("minRate") or 0) - want_r) < 1e-6 else "FAIL", "hold=%s | spHold.minRate is %s (never below 0.70x)" % (mode, want_r), sp.get("minRate"))
+                if mode == "default":      # no switch = B, and an unknown value falls back to B
+                    pg2 = ctx.new_page(); pg2.goto(base + "/index.html?hold=x"); pg2.wait_for_function("()=>!!window.spHold")
+                    sx = pg2.evaluate("()=>window.spHold"); okx = sx.get("mode") == "B" and abs((sx.get("minRate") or 0) - MIN_RATE) < 1e-6 and all(sx.get("stretch")[:9])
+                    emit("PASS" if okx else "FAIL", "hold=x (unknown value) falls back to B", "" if okx else sx); pg2.close()
             todo = [(i, t) for i, t in enumerate(times) if t is not None]
             for i in range(9):
-                if times[i] is None and mode != "default":
+                if times[i] is None and mode != "off":
                     emit("UNSET", "hold=%s scene %d %s | no hold frame yet: fill REST[%d] in narrator.js from the extract table (tools/extract_hold_frames.sh edge.csv)" % (mode, i, NAMES[i], i))
             ts = []
             for i, t in todo: ts += [t, round(t + DT, 3)]
@@ -152,9 +163,10 @@ def main():
             for k, (i, t) in enumerate(todo):
                 fa, fb = frames[2 * k], frames[2 * k + 1]
                 d = diff(fa["px"], fb["px"]); good, txt = judge(t, cuts[i + 1], fa["edge"], emax[i], d, thr, calm, i)
-                emit("PASS" if good else "FAIL", "hold=%s scene %d %s | t=%.2f" % (mode, i, NAMES[i], t), txt)
+                kind = ("PASS" if good else "FAIL") if mode != "off" else "INFO"   # off = the old timing, documented, never failed
+                emit(kind, "hold=%s scene %d %s | t=%.2f%s" % (mode, i, NAMES[i], t, "" if mode != "off" else " | old timing (informational): " + ("would pass" if good else "would fail")), txt)
                 if not good: save(out, mode, i, fa, fb)
-            if mode == "default": ctx.close(); continue
+            if mode in ("default", "off"): ctx.close(); continue
             # real autoplay: no freeze outside a passing hold frame, never below 0.70x; voice off then on
             for voice in (False, True):
                 vname = "on" if voice else "off"
@@ -188,7 +200,7 @@ def main():
             ctx.close()
         br.close()
     srv.shutdown()
-    print("SUMMARY | %d PASS, %d FAIL, %d UNSET" % (R.count("PASS"), R.count("FAIL"), R.count("UNSET")))
+    print("SUMMARY | %d PASS, %d FAIL, %d UNSET, %d INFO (hold=off is informational, not failed)" % (R.count("PASS"), R.count("FAIL"), R.count("UNSET"), R.count("INFO")))
     sys.exit(1 if "FAIL" in R else 0)
 
 if __name__ == "__main__": main()
