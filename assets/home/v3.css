@@ -106,7 +106,8 @@ footer nav a{color:var(--blue)}
 .stats b{color:var(--gold);font-weight:700}
 #how{align-items:start}
 .how-map{position:sticky;top:80px}
-@media(max-width:760px){.how-map{position:sticky;top:60px;z-index:1;background:#0a1424e6;border-radius:14px}}
+/* Phones: the map is a full-width square, so pinning it would cover the headline, paragraph, chips and list as they scroll under it. It scrolls with the page instead. */
+@media(max-width:760px){.how-map{position:static;border-radius:14px}}
 /* Grand slam offer */
 .lede{max-width:60ch}
 .slam{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:4vw}
@@ -238,6 +239,13 @@ body.light #fields textarea{background:#fff;color:#0d1b2e;border-color:#76889f}
 .motion .stage.fin #narr{bottom:calc(var(--fin-ctl,86px) + 14px)}
 .motion .stage.fin #scene9 h2{bottom:calc(var(--fin-ctl,86px) + var(--fin-text,72px) + 30px);transform:translateX(-50%)}
 
+/* Phones, every scene: controls at the bottom, the narration line above them, the headline above that. The two heights are measured in v3.js
+   (--fin-ctl, --fin-text), so a wrapped control row or a long narration line moves the text up instead of running behind the buttons. */
+@media(max-width:760px){
+ .motion #narr{bottom:calc(var(--fin-ctl,96px) + 10px)}
+ .motion article h2{bottom:calc(var(--fin-ctl,96px) + var(--fin-text,72px) + 22px)}
+ .motion #interlude{padding-bottom:calc(var(--fin-ctl,96px) + 16px)}
+}
 /* a11y-perf (Dec 23): 44px tap targets for the story controls and finale cards */
 #links button{min-height:44px}
 button.link{min-height:44px;display:inline-flex;align-items:center}
