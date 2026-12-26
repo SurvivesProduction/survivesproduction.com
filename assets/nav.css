@@ -27,7 +27,7 @@ body.sp-home .sp-header{position:fixed;left:0;right:0}
 .sp-header .brand{display:flex;align-items:center;gap:10px;margin:0 auto 0 0;flex:none;min-height:44px;color:var(--hd-strong);text-decoration:none;font-weight:700;letter-spacing:-.04em;font-size:15px;line-height:1.05}
 .sp-header .brand img{display:block;width:32px;height:32px;flex:none}
 .sp-header .brand br{display:inline}
-#sp-header .talk{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:40px;background:var(--hd-cta);color:var(--hd-cta-ink);font-weight:650;font-size:14px;white-space:nowrap;text-decoration:none;border:0;animation:none;flex:none}
+#sp-header .talk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:40px;background:var(--hd-cta);color:var(--hd-cta-ink);font-weight:650;font-size:14px;white-space:nowrap;text-decoration:none;border:0;animation:none;flex:none}
 #sp-header .talk:hover{filter:brightness(1.06);text-decoration:none}
 #sp-header .talk-panel{display:none}
 
@@ -72,7 +72,7 @@ body.light .sp-header.is-open:after{background:#0d1b2e66}
   .sp-header .sp-nav a{display:inline-flex;min-height:44px;padding:0;border:0;font-weight:560}
   .sp-header .sp-nav a:hover{background:none;color:var(--hd-strong)}
   .sp-header .grp a{padding:0}
-  .sp-header .theme-toggle{min-height:40px;margin:0 0 0 4px;padding:0 14px;font-size:14px}
+  .sp-header .theme-toggle{min-height:44px;margin:0 0 0 4px;padding:0 14px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.sp-header .bars,.sp-header .bars:before,.sp-header .bars:after{transition:none}}
 
@@ -81,3 +81,6 @@ body.light .sp-header.is-open:after{background:#0d1b2e66}
 img.mk-light{display:none!important}
 body.light img.mk-dark{display:none!important}
 body.light img.mk-light{display:block!important}
+
+/* a11y-perf (Dec 23): reduced motion for any CSS animation not already handled */
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

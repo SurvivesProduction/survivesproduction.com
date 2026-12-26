@@ -51,7 +51,9 @@
   });
   const fromHash = window.location.hash ? decodeState(window.location.hash.slice(1)) : null;
   if (fromHash) {
-    state = Object.assign({}, state, fromHash);
+    const mergedWeights = Object.assign({}, state.weights, fromHash.weights || {});
+    state = Object.assign({}, state, fromHash, { weights: mergedWeights });
+    if (state.activePreset && !PRESETS[state.activePreset]) state.activePreset = null;
   }
   // ---- DOM refs ----
   const el = (id) => document.getElementById(id);
