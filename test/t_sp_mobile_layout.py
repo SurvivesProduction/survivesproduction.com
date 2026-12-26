@@ -9,7 +9,15 @@ NARRATOR "on / off": the page has no switch that hides the subtitle line (#narr 
 is the voice button #narr-btn (label 🔇/🔊, which changes the control row width). So "off" = voice off (default), "on" = voice on (audio stubbed).
 BOTTOM BAR: no 'bar83' assertion any more. The page lays the stage out in svh (the small viewport, which already excludes the browser bar) and the owner's
 screenshots show the controls ending about 746 css px down with the bar starting near 790. The real requirement is 'inside the stage', checked at every size,
-plus the extra profile 402x791 (= 874 minus an ASSUMED 83 px bar) where the stage must still hold every control and text line."""
+plus the extra profile 402x791 (= 874 minus an ASSUMED 83 px bar) where the stage must still hold every control and text line.
+PROFILE 402x703: the visible page the owner's phone screenshots show (about 402 by 703 css px with the browser bars in view). Measured from screenshots, not on a device.
+
+ASSERTION COUNT, before (d0c63cc) -> after (be0c1be): 318 -> 288, difference 30, by cause (counted from the diff, not run):
+  22  removed 'ASSUMED-bar83 clear' lines: 11 scene times x 2 voice states, only at 402x874.
+   8  fewer 'text-vs-text' lines: the check prints that line only when more than one text element is visible, and be0c1be made the visibility test
+      multiply opacity through the ancestors, so an element hidden by a faded parent no longer counts as visible. Before, every one of the 88 text
+      times (4 profiles x 22) printed it (318 = 22 + 4 x 52 + 88); after, 80 do. Which 8 is not known without a run (expected: the interlude, both voice states, at each of the 4 profiles).
+With 402x703 added (5 profiles) expect 52 fixed lines per profile (44 scene lines + 8 galaxy lines) plus 22 text-vs-text lines minus any skipped: about 288 + 52 + 20..22 = 360..362."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
@@ -95,7 +103,7 @@ def main():
     out = C.arg_out(); srv, base = C.serve()
     with sync_playwright() as p:
         br = C.launch(p)
-        for prof in C.PROFILES + [("402x791", 402, 791, 3)]:
+        for prof in C.PROFILES + [("402x791", 402, 791, 3), ("402x703", 402, 703, 3)]:
             run_profile(br, base, prof, out, bar=(prof[0] == "402x874"))
         br.close()
     srv.shutdown()
