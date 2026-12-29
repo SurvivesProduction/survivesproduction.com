@@ -242,7 +242,7 @@
     let extraBadge = '';
     const recordLink = lead.source_url
       ? `<a href="${lead.source_url}" target="_blank" rel="noopener" class="verify-link">View record card</a>`
-      : '<span class="verify-link verify-link-none">Address + record card unlock when we work together.</span>';
+      : '<span class="verify-link verify-link-none">Address and record card stay with us.</span>';
     // No placeholder when there's no usable address (see export_lead_
     // board_data.py's own `_map_url` docstring) -- omitted cleanly,
     // same "neither link, not a broken one" rule a missing source_url
