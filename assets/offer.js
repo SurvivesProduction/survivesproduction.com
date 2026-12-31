@@ -310,7 +310,7 @@
       e.preventDefault();
       var v = function (n) { return (f.elements[n].value || "").trim(); };
       var body = "Name: " + v("name") + "\nTown: " + v("town") + "\nBest number: " + v("phone") + "\n";
-      window.location.href = "mailto:hello@survivesproduction.com?subject=" + encodeURIComponent("Send me 2 homes in my town") + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:hello@survivesproduction.com?subject=" + encodeURIComponent("15-minute look at my towns") + "&body=" + encodeURIComponent(body);
     });
   }
 
