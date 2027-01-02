@@ -1,0 +1,28 @@
+# Dependency audit (SEC-163): pip-audit over brand/requirements.txt (the only dependency manifest in this repo).
+# Needs no secrets. Fails the job on any known advisory except the ignore below.
+# Ignored: CVE-2026-137940 (Pillow ImageMath INT32_MIN divide/modulo crash; no fixed release as of 2027-01-01).
+#   brand/ never imports ImageMath and only opens PNGs it renders itself from the repo's SVG;
+#   brand/test_deps_audit.py fails if ImageMath is ever imported, so this ignore must be revisited then.
+name: deps-audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 9 * * 1"
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit
+        run: python -m pip install "pip-audit>=2.7,<3"
+      - name: Audit brand/requirements.txt
+        run: python -m pip_audit --strict --desc -r brand/requirements.txt --ignore-vuln CVE-2026-137940
